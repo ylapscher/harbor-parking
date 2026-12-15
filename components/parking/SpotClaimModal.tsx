@@ -1,43 +1,58 @@
 'use client'
 
 import { useState } from 'react'
+import { ShieldCheck } from 'lucide-react'
 import { AvailabilityWithSpot } from '@/types'
 import { createSupabaseBrowserClient } from '@/lib/supabase/client'
+import { Modal } from '@/components/ui/Modal'
+import { Button } from '@/components/ui/Button'
+import { Alert, Label, inputClass } from '@/components/ui/Field'
+import { Badge } from '@/components/ui/Badge'
+import { formatDuration, formatWhen } from '@/lib/parking/format'
 
 interface SpotClaimModalProps {
   availability: AvailabilityWithSpot
   onClaim?: () => void
   onClose?: () => void
+  /** Optional override used by the demo; defaults to the live API. */
+  claimHandler?: (notes: string) => Promise<void>
 }
 
-export function SpotClaimModal({ availability, onClaim, onClose }: SpotClaimModalProps) {
+export function SpotClaimModal({ availability, onClaim, onClose, claimHandler }: SpotClaimModalProps) {
   const [notes, setNotes] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  const supabase = createSupabaseBrowserClient()
+  const claimViaApi = async () => {
+    const supabase = createSupabaseBrowserClient()
 
-  const formatTime = (timeString: string) => {
-    return new Date(timeString).toLocaleString('en-US', {
-      weekday: 'short',
-      month: 'short',
-      day: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true
+    // Final check: verify no confirmed claims exist for this availability
+    const { data: claims } = await supabase
+      .from('claims')
+      .select('id')
+      .eq('availability_id', availability.id)
+      .eq('status', 'confirmed')
+
+    if (claims && claims.length > 0) {
+      throw new Error('This spot has already been claimed by someone else. Please try another spot.')
+    }
+
+    const response = await fetch('/api/claims', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ availability_id: availability.id, notes }),
     })
-  }
 
-  const getDuration = () => {
-    const start = new Date(availability.start_time)
-    const end = new Date(availability.end_time)
-    const diffHours = Math.ceil((end.getTime() - start.getTime()) / (1000 * 60 * 60))
-    
-    if (diffHours < 24) {
-      return `${diffHours} hour${diffHours !== 1 ? 's' : ''}`
-    } else {
-      const days = Math.ceil(diffHours / 24)
-      return `${days} day${days !== 1 ? 's' : ''}`
+    if (!response.ok) {
+      const errorData = await response.json()
+      if (response.status === 409) {
+        if (errorData.error?.includes('already been claimed')) {
+          throw new Error('This spot has already been claimed by someone else. Please try another spot.')
+        } else if (errorData.error?.includes('already have a claim')) {
+          throw new Error('You already have a claim for this spot.')
+        }
+      }
+      throw new Error(errorData.error || 'Failed to claim spot')
     }
   }
 
@@ -46,58 +61,16 @@ export function SpotClaimModal({ availability, onClaim, onClose }: SpotClaimModa
     setError('')
 
     try {
-      // Check if availability is still active and not expired
-      const now = new Date()
-      const endTime = new Date(availability.end_time)
-      
       if (!availability.is_active) {
         setError('This spot is no longer available')
         return
       }
-      
-      if (endTime <= now) {
+      if (new Date(availability.end_time) <= new Date()) {
         setError('This availability window has expired')
         return
       }
 
-      // Final check: verify no confirmed claims exist for this availability
-      const { data: claims } = await supabase
-        .from('claims')
-        .select('id')
-        .eq('availability_id', availability.id)
-        .eq('status', 'confirmed')
-      
-      if (claims && claims.length > 0) {
-        setError('This spot has already been claimed by someone else. Please try another spot.')
-        return
-      }
-
-      // Create claim
-      const response = await fetch('/api/claims', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          availability_id: availability.id,
-          notes: notes
-        })
-      })
-
-      if (!response.ok) {
-        const errorData = await response.json()
-        
-        // Handle specific error cases
-        if (response.status === 409) {
-          if (errorData.error?.includes('already been claimed')) {
-            throw new Error('This spot has already been claimed by someone else. Please try another spot.')
-          } else if (errorData.error?.includes('already have a claim')) {
-            throw new Error('You already have a claim for this spot.')
-          }
-        }
-        
-        throw new Error(errorData.error || 'Failed to claim spot')
-      }
+      await (claimHandler ? claimHandler(notes) : claimViaApi())
 
       onClaim?.()
       onClose?.()
@@ -108,119 +81,67 @@ export function SpotClaimModal({ availability, onClaim, onClose }: SpotClaimModa
     }
   }
 
+  const spot = availability.parking_spots
+
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-gray-800 rounded-lg p-6 w-full max-w-md border border-gray-700">
-        <div className="flex justify-between items-center mb-6">
-          <h2 className="text-xl font-bold text-white">Claim Parking Spot</h2>
-          <button
-            onClick={onClose}
-            className="text-gray-400 hover:text-white"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-
-        {/* Spot Information */}
-        <div className="mb-6 p-4 bg-gray-700 rounded-lg">
-          <div className="flex justify-between items-start mb-3">
-            <div>
-              <h3 className="text-lg font-semibold text-white">
-                Spot {availability.parking_spots.spot_number}
-              </h3>
-              {availability.parking_spots.location && (
-                <p className="text-sm text-gray-400">
-                  Location: {availability.parking_spots.location}
-                </p>
-              )}
-            </div>
-            <span className="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
-              Available
-            </span>
+    <Modal title="Claim this spot" description="First come, first served. No owner confirmation needed." onClose={onClose}>
+      <div className="overflow-hidden rounded-2xl bg-ink text-white">
+        <div className="flex items-start justify-between p-5">
+          <div>
+            <p className="text-[11px] uppercase tracking-[0.16em] text-white/45">Spot</p>
+            <p className="font-mono text-3xl font-semibold">{spot.spot_number}</p>
+            {spot.location && <p className="mt-1 text-sm text-white/55">Near {spot.location}</p>}
           </div>
-
-          <div className="space-y-2 text-sm">
-            <div className="flex justify-between">
-              <span className="text-gray-400">Owner:</span>
-              <span className="text-white">
-                {availability.parking_spots.profiles.full_name} 
-                (Apt {availability.parking_spots.profiles.apartment_number})
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-gray-400">Duration:</span>
-              <span className="text-white">{getDuration()}</span>
-            </div>
-            <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
-              <div>
-                <span className="text-gray-400">From: </span>
-                <span className="text-white">{formatTime(availability.start_time)}</span>
-              </div>
-              <div>
-                <span className="text-gray-400">Until: </span>
-                <span className="text-white">{formatTime(availability.end_time)}</span>
-              </div>
-            </div>
-          </div>
-
-          {availability.notes && (
-            <div className="mt-3 p-3 bg-gray-600 rounded">
-              <p className="text-sm text-gray-300">
-                <span className="font-medium">Owner Notes:</span> {availability.notes}
-              </p>
-            </div>
-          )}
+          <Badge tone="available" dot>Available</Badge>
         </div>
-
-        {error && (
-          <div className="mb-4 bg-red-900 border border-red-700 text-red-200 px-4 py-3 rounded">
-            {error}
-          </div>
-        )}
-
-        {/* Claim Form */}
-        <div className="mb-6">
-          <label htmlFor="notes" className="block text-sm font-medium text-gray-200 mb-2">
-            Additional Notes (Optional)
-          </label>
-          <textarea
-            id="notes"
-            value={notes}
-            onChange={(e) => setNotes(e.target.value)}
-            rows={3}
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
-            placeholder="Let the owner know when you'll arrive, your car details, etc."
-          />
-        </div>
-
-        {/* Claim Policy */}
-        <div className="mb-6 p-3 bg-blue-900 bg-opacity-50 border border-blue-700 rounded">
-          <p className="text-sm text-blue-200">
-            <strong>Claim Policy:</strong> This is a first-come-first-served system. Once you claim this spot, it&apos;s yours for the specified time period. 
-            No owner confirmation is required.
-          </p>
-        </div>
-
-        {/* Actions */}
-        <div className="flex flex-col sm:flex-row gap-3">
-          <button
-            onClick={handleClaim}
-            disabled={loading}
-            className="flex-1 bg-green-600 hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 rounded-md font-medium transition-colors"
-          >
-            {loading ? 'Claiming...' : 'Claim This Spot'}
-          </button>
-          <button
-            onClick={onClose}
-            disabled={loading}
-            className="flex-1 bg-gray-600 hover:bg-gray-700 disabled:opacity-50 text-white px-4 py-2 rounded-md font-medium transition-colors"
-          >
-            Cancel
-          </button>
-        </div>
+        <dl className="grid grid-cols-3 border-t border-white/10 text-sm">
+          {[
+            ['From', formatWhen(availability.start_time)],
+            ['Until', formatWhen(availability.end_time)],
+            ['Duration', formatDuration(availability.start_time, availability.end_time)],
+          ].map(([k, v]) => (
+            <div key={k} className="border-r border-white/10 p-4 last:border-r-0">
+              <dt className="text-[11px] uppercase tracking-[0.14em] text-white/40">{k}</dt>
+              <dd className="mt-1 font-medium leading-snug">{v}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
-    </div>
+
+      <p className="mt-4 text-sm text-ink/60">
+        Shared by <span className="font-medium text-ink">{spot.profiles.full_name}</span> · Apt {spot.profiles.apartment_number}
+      </p>
+      {availability.notes && (
+        <p className="mt-2 rounded-xl bg-white p-3 text-sm text-ink/70 ring-1 ring-ink/8">“{availability.notes}”</p>
+      )}
+
+      {error && <Alert className="mt-4">{error}</Alert>}
+
+      <div className="mt-5">
+        <Label htmlFor="notes">Note for the owner (optional)</Label>
+        <textarea
+          id="notes"
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          rows={3}
+          className={inputClass}
+          placeholder="Arrival time, car make & color, plate…"
+        />
+      </div>
+
+      <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-ink/50">
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink" />
+        Claims are enforced by a database constraint, so two neighbors can never hold the same window.
+      </p>
+
+      <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row">
+        <Button variant="outline" className="flex-1" onClick={onClose} disabled={loading}>
+          Cancel
+        </Button>
+        <Button className="flex-1" onClick={handleClaim} disabled={loading}>
+          {loading ? 'Claiming…' : 'Confirm claim'}
+        </Button>
+      </div>
+    </Modal>
   )
 }

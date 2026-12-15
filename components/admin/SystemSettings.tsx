@@ -148,14 +148,14 @@ try {
 
   return (
     <div className="space-y-6">
-      <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-        <h2 className="text-xl font-bold text-white mb-6">System Settings</h2>
+      <div className="bg-white rounded-lg p-6 border border-ink/8">
+        <h2 className="text-xl font-bold text-ink mb-6">System Settings</h2>
 
         {message && (
           <div className={`mb-6 p-4 rounded-lg border ${
             message.type === 'success'
-              ? 'bg-green-900 border-green-700 text-green-200'
-              : 'bg-red-900 border-red-700 text-red-200'
+              ? 'bg-accent-soft border-accent-ink/20 text-accent-ink'
+              : 'bg-red-50 border-red-200 text-red-800'
           }`}>
             {message.text}
           </div>
@@ -164,12 +164,12 @@ try {
         <div className="space-y-6">
           {/* User Management Settings */}
           <div>
-            <h3 className="text-lg font-semibold text-white mb-4">User Management</h3>
+            <h3 className="text-lg font-semibold text-ink mb-4">User Management</h3>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <label className="text-white font-medium">Auto-approve new users</label>
-                  <p className="text-sm text-gray-400">Automatically approve user registrations without admin review</p>
+                  <label className="text-ink font-medium">Auto-approve new users</label>
+                  <p className="text-sm text-ink/55">Automatically approve user registrations without admin review</p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -178,14 +178,14 @@ try {
                     onChange={(e) => handleSettingChange('autoApproveUsers', e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
                 </label>
               </div>
 
               <div className="flex items-center justify-between">
                 <div>
-                  <label className="text-white font-medium">Max spots per user</label>
-                  <p className="text-sm text-gray-400">Maximum number of parking spots a user can register</p>
+                  <label className="text-ink font-medium">Max spots per user</label>
+                  <p className="text-sm text-ink/55">Maximum number of parking spots a user can register</p>
                 </div>
                 <input
                   type="number"
@@ -193,14 +193,14 @@ try {
                   max="10"
                   value={settings.maxSpotsPerUser}
                   onChange={(e) => handleSettingChange('maxSpotsPerUser', parseInt(e.target.value))}
-                  className="w-20 px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-20 px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50"
                 />
               </div>
 
               <div className="flex items-center justify-between">
                 <div>
-                  <label className="text-white font-medium">Max claims per user</label>
-                  <p className="text-sm text-gray-400">Maximum number of active claims a user can have</p>
+                  <label className="text-ink font-medium">Max claims per user</label>
+                  <p className="text-sm text-ink/55">Maximum number of active claims a user can have</p>
                 </div>
                 <input
                   type="number"
@@ -208,7 +208,7 @@ try {
                   max="20"
                   value={settings.maxClaimsPerUser}
                   onChange={(e) => handleSettingChange('maxClaimsPerUser', parseInt(e.target.value))}
-                  className="w-20 px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+                  className="w-20 px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50"
                 />
               </div>
             </div>
@@ -216,12 +216,12 @@ try {
 
           {/* Spot Management Settings */}
           <div>
-            <h3 className="text-lg font-semibold text-white mb-4">Spot Management</h3>
+            <h3 className="text-lg font-semibold text-ink mb-4">Spot Management</h3>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <label className="text-white font-medium">Require spot verification</label>
-                  <p className="text-sm text-gray-400">Admin must verify parking spots before they can be shared</p>
+                  <label className="text-ink font-medium">Require spot verification</label>
+                  <p className="text-sm text-ink/55">Admin must verify parking spots before they can be shared</p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -230,14 +230,14 @@ try {
                     onChange={(e) => handleSettingChange('requireSpotVerification', e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
                 </label>
               </div>
 
               <div className="flex items-center justify-between">
                 <div>
-                  <label className="text-white font-medium">Allow guest claims</label>
-                  <p className="text-sm text-gray-400">Allow unapproved users to claim spots</p>
+                  <label className="text-ink font-medium">Allow guest claims</label>
+                  <p className="text-sm text-ink/55">Allow unapproved users to claim spots</p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -246,7 +246,7 @@ try {
                     onChange={(e) => handleSettingChange('allowGuestClaims', e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
                 </label>
               </div>
             </div>
@@ -254,12 +254,12 @@ try {
 
           {/* System Settings */}
           <div>
-            <h3 className="text-lg font-semibold text-white mb-4">System</h3>
+            <h3 className="text-lg font-semibold text-ink mb-4">System</h3>
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <label className="text-white font-medium">Email notifications</label>
-                  <p className="text-sm text-gray-400">Send email notifications for claims and updates</p>
+                  <label className="text-ink font-medium">Email notifications</label>
+                  <p className="text-sm text-ink/55">Send email notifications for claims and updates</p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -268,14 +268,14 @@ try {
                     onChange={(e) => handleSettingChange('notificationEmails', e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
                 </label>
               </div>
 
               <div className="flex items-center justify-between">
                 <div>
-                  <label className="text-white font-medium">Maintenance mode</label>
-                  <p className="text-sm text-gray-400">Disable system for maintenance (admin access only)</p>
+                  <label className="text-ink font-medium">Maintenance mode</label>
+                  <p className="text-sm text-ink/55">Disable system for maintenance (admin access only)</p>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -284,18 +284,18 @@ try {
                     onChange={(e) => handleSettingChange('maintenanceMode', e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-gray-600 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-blue-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
+                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
                 </label>
               </div>
             </div>
           </div>
 
           {/* Save Button */}
-          <div className="pt-4 border-t border-gray-700">
+          <div className="pt-4 border-t border-ink/8">
             <button
               onClick={handleSaveSettings}
               disabled={loading}
-              className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-6 py-2 rounded-md font-medium transition-colors"
+              className="bg-accent hover:bg-accent-strong disabled:opacity-50 text-ink px-6 py-2 rounded-xl font-medium transition-colors"
             >
               {loading ? 'Saving...' : 'Save Settings'}
             </button>
@@ -304,49 +304,49 @@ try {
       </div>
 
       {/* Bulk Actions */}
-      <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-        <h3 className="text-lg font-semibold text-white mb-4">Bulk Actions</h3>
+      <div className="bg-white rounded-lg p-6 border border-ink/8">
+        <h3 className="text-lg font-semibold text-ink mb-4">Bulk Actions</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
             onClick={() => handleBulkUserAction('approve_all')}
             disabled={loading}
-            className="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white p-4 rounded-lg text-left transition-colors"
+            className="bg-accent hover:bg-accent-strong disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
           >
             <h4 className="font-medium mb-1">Approve All Pending Users</h4>
-            <p className="text-sm text-green-200">Approve all users waiting for admin review</p>
+            <p className="text-sm text-accent-ink">Approve all users waiting for admin review</p>
           </button>
 
           <button
             onClick={() => handleBulkUserAction('reset_all_claims')}
             disabled={loading}
-            className="bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white p-4 rounded-lg text-left transition-colors"
+            className="bg-red-50 text-red-700 ring-1 ring-red-200 hover:bg-red-100 disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
           >
             <h4 className="font-medium mb-1">Reset All Claims</h4>
-            <p className="text-sm text-red-200">Cancel all active claims (emergency use only)</p>
+            <p className="text-sm text-red-800">Cancel all active claims (emergency use only)</p>
           </button>
         </div>
       </div>
 
       {/* Database Maintenance */}
-      <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-        <h3 className="text-lg font-semibold text-white mb-4">Database Maintenance</h3>
+      <div className="bg-white rounded-lg p-6 border border-ink/8">
+        <h3 className="text-lg font-semibold text-ink mb-4">Database Maintenance</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
             onClick={() => handleDatabaseMaintenance('cleanup_expired')}
             disabled={loading}
-            className="bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white p-4 rounded-lg text-left transition-colors"
+            className="bg-ink hover:bg-ink-3 disabled:opacity-50 text-paper p-4 rounded-lg text-left transition-colors"
           >
             <h4 className="font-medium mb-1">Clean Up Expired Records</h4>
-            <p className="text-sm text-purple-200">Remove old availabilities and expired claims</p>
+            <p className="text-sm text-violet-900">Remove old availabilities and expired claims</p>
           </button>
 
           <button
             onClick={() => handleDatabaseMaintenance('reset_verifications')}
             disabled={loading}
-            className="bg-yellow-600 hover:bg-yellow-700 disabled:opacity-50 text-white p-4 rounded-lg text-left transition-colors"
+            className="bg-amber-100 text-amber-900 hover:bg-amber-200 disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
           >
             <h4 className="font-medium mb-1">Reset Spot Verifications</h4>
-            <p className="text-sm text-yellow-200">Unverify all parking spots for re-review</p>
+            <p className="text-sm text-amber-900">Unverify all parking spots for re-review</p>
           </button>
         </div>
       </div>

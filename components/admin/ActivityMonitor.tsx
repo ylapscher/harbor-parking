@@ -69,19 +69,19 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
   return (
     <div className="space-y-6">
       {/* Header and Controls */}
-      <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+      <div className="bg-white rounded-lg p-6 border border-ink/8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
           <div className="flex items-center gap-4">
-            <h2 className="text-xl font-bold text-white">Activity Monitor</h2>
+            <h2 className="text-xl font-bold text-ink">Activity Monitor</h2>
             <button
               onClick={onRefresh}
-              className="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm font-medium transition-colors"
+              className="bg-accent hover:bg-accent-strong text-ink font-semibold px-3 py-1 rounded text-sm font-medium transition-colors"
             >
               Refresh
             </button>
           </div>
           
-          <div className="text-sm text-gray-300">
+          <div className="text-sm text-ink/70">
             {filteredActivities.length} activities found
           </div>
         </div>
@@ -93,14 +93,14 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
               placeholder="Search activities by description or user..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
+              className="w-full px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             />
           </div>
           
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as 'all' | 'claim' | 'availability')}
-            className="px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40"
           >
             <option value="all">All Types</option>
             <option value="claim">Claims</option>
@@ -110,7 +110,7 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | 'active' | 'pending' | 'confirmed' | 'cancelled')}
-            className="px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>
@@ -122,22 +122,22 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
       </div>
 
       {/* Activity Feed */}
-      <div className="bg-gray-800 rounded-lg border border-gray-700">
+      <div className="bg-white rounded-lg border border-ink/8">
         <div className="p-6">
           <div className="space-y-4">
             {currentActivities.map((activity, index) => (
-              <div key={`${activity.type}-${activity.id}-${index}`} className="flex items-start gap-4 p-4 bg-gray-700 rounded-lg border border-gray-600">
+              <div key={`${activity.type}-${activity.id}-${index}`} className="flex items-start gap-4 p-4 bg-mist rounded-lg border border-ink/15">
                 <div className="text-2xl">{getActivityIcon(activity.type)}</div>
                 
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-2">
-                    <p className="text-white font-medium">{activity.description}</p>
+                    <p className="text-ink font-medium">{activity.description}</p>
                     <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${getStatusColor(activity.status)}`}>
                       {activity.status}
                     </span>
                   </div>
                   
-                  <div className="flex items-center gap-4 text-sm text-gray-400">
+                  <div className="flex items-center gap-4 text-sm text-ink/55">
                     <span>👤 {activity.user || 'Unknown User'}</span>
                     <span>📅 {new Date(activity.created_at).toLocaleString()}</span>
                     <span className="capitalize">🏷️ {activity.type}</span>
@@ -148,13 +148,13 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
 
             {currentActivities.length === 0 && (
               <div className="text-center py-12">
-                <div className="text-gray-400 mb-4">
+                <div className="text-ink/55 mb-4">
                   <svg className="w-16 h-16 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                   </svg>
                 </div>
-                <p className="text-gray-400 text-lg mb-2">No activities found</p>
-                <p className="text-gray-500 text-sm">
+                <p className="text-ink/55 text-lg mb-2">No activities found</p>
+                <p className="text-ink/50 text-sm">
                   {searchTerm || typeFilter !== 'all' || statusFilter !== 'all'
                     ? 'Try adjusting your filters'
                     : 'Activity will appear here as users interact with the system'
@@ -167,15 +167,15 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="bg-gray-700 px-6 py-3 flex items-center justify-between border-t border-gray-600">
-            <div className="text-sm text-gray-300">
+          <div className="bg-mist px-6 py-3 flex items-center justify-between border-t border-ink/15">
+            <div className="text-sm text-ink/70">
               Showing {startIndex + 1} to {Math.min(startIndex + itemsPerPage, filteredActivities.length)} of {filteredActivities.length} activities
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                 disabled={currentPage === 1}
-                className="px-3 py-1 bg-gray-600 hover:bg-gray-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded text-sm transition-colors"
+                className="px-3 py-1 bg-white ring-1 ring-ink/15 hover:bg-stone disabled:opacity-50 disabled:cursor-not-allowed text-ink rounded text-sm transition-colors"
               >
                 Previous
               </button>
@@ -191,8 +191,8 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
                       onClick={() => setCurrentPage(page)}
                       className={`px-3 py-1 rounded text-sm transition-colors ${
                         currentPage === page
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-gray-600 hover:bg-gray-500 text-gray-300'
+                          ? 'bg-accent text-ink'
+                          : 'bg-white ring-1 ring-ink/15 hover:bg-stone text-ink/70'
                       }`}
                     >
                       {page}
@@ -204,7 +204,7 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
               <button
                 onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                 disabled={currentPage === totalPages}
-                className="px-3 py-1 bg-gray-600 hover:bg-gray-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded text-sm transition-colors"
+                className="px-3 py-1 bg-white ring-1 ring-ink/15 hover:bg-stone disabled:opacity-50 disabled:cursor-not-allowed text-ink rounded text-sm transition-colors"
               >
                 Next
               </button>

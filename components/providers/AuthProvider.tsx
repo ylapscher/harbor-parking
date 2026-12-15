@@ -1,9 +1,10 @@
 'use client'
 
-import { createContext, useContext, useEffect, useState } from 'react'
+import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { User } from '@supabase/supabase-js'
 import { Profile } from '@/types'
 import { createSupabaseBrowserClient } from '@/lib/supabase/client'
+import { isSupabaseConfigured } from '@/lib/supabase/config'
 
 interface AuthContextType {
   user: User | null
@@ -24,11 +25,12 @@ interface AuthProviderProps {
 export function AuthProvider({ children, initialUser }: AuthProviderProps) {
   const [user, setUser] = useState<User | null>(initialUser)
   const [profile, setProfile] = useState<Profile | null>(null)
-  const [loading, setLoading] = useState(true)
-  const supabase = createSupabaseBrowserClient()
+  const [loading, setLoading] = useState(isSupabaseConfigured)
+  // Without credentials (marketing-only or demo deploys) there is no session to load.
+  const supabase = useMemo(() => (isSupabaseConfigured ? createSupabaseBrowserClient() : null), [])
 
   const refreshProfile = async () => {
-    if (!user) return
+    if (!user || !supabase) return
 
     const { data: profile } = await supabase
       .from('profiles')
@@ -45,39 +47,38 @@ export function AuthProvider({ children, initialUser }: AuthProviderProps) {
   }
 
   useEffect(() => {
+    if (!supabase) return
+
     const getInitialSession = async () => {
-      const {data: {session}} = await supabase.auth.getSession();
-     
+      const { data: { session } } = await supabase.auth.getSession()
+
       if (!session?.user) {
-        console.warn("Getting Initial Session: No user found")
         setLoading(false)
         return
       }
 
       setUser(session.user)
 
-      const {data: profile} = await supabase.from('profiles').select('*').eq('id', session?.user.id).single()
-      
+      const { data: profile } = await supabase.from('profiles').select('*').eq('id', session.user.id).single()
+
       if (!profile) {
         console.warn("Getting Initial Session: No profile found")
         setLoading(false)
         return
       }
-      
+
       setProfile(profile)
       setLoading(false)
     }
-    
+
     getInitialSession()
-    
+
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_e, session) => {
       setUser(session?.user ?? null)
-    })  
-    
+    })
+
     return () => subscription.unsubscribe()
   }, [supabase, initialUser])
-
-
 
   const value: AuthContextType = {
     user,

@@ -134,33 +134,33 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
   return (
     <div className="space-y-6">
       {/* Header and Controls */}
-      <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+      <div className="bg-white rounded-lg p-6 border border-ink/8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
-          <h2 className="text-xl font-bold text-white">Spot Verification</h2>
+          <h2 className="text-xl font-bold text-ink">Spot Verification</h2>
           
           {selectedSpots.length > 0 && (
             <div className="flex items-center gap-2">
-              <span className="text-sm text-gray-300">
+              <span className="text-sm text-ink/70">
                 {selectedSpots.length} selected
               </span>
               <button
                 onClick={() => handleBulkAction('verify')}
                 disabled={loading === 'bulk'}
-                className="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white px-3 py-1 rounded text-sm font-medium transition-colors"
+                className="bg-accent hover:bg-accent-strong disabled:opacity-50 text-ink px-3 py-1 rounded text-sm font-medium transition-colors"
               >
                 Bulk Verify
               </button>
               <button
                 onClick={() => handleBulkAction('unverify')}
                 disabled={loading === 'bulk'}
-                className="bg-yellow-600 hover:bg-yellow-700 disabled:opacity-50 text-white px-3 py-1 rounded text-sm font-medium transition-colors"
+                className="bg-amber-100 text-amber-900 hover:bg-amber-200 disabled:opacity-50 text-ink px-3 py-1 rounded text-sm font-medium transition-colors"
               >
                 Bulk Reject
               </button>
               <button
                 onClick={() => handleBulkAction('delete')}
                 disabled={loading === 'bulk'}
-                className="bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white px-3 py-1 rounded text-sm font-medium transition-colors"
+                className="bg-red-50 text-red-700 ring-1 ring-red-200 hover:bg-red-100 disabled:opacity-50 text-ink px-3 py-1 rounded text-sm font-medium transition-colors"
               >
                 Bulk Delete
               </button>
@@ -175,14 +175,14 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
               placeholder="Search spots by number, owner, apartment, or elevator..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
+              className="w-full px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             />
           </div>
           
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | 'verified' | 'pending')}
-            className="px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40"
           >
             <option value="all">All Spots</option>
             <option value="verified">Verified</option>
@@ -192,67 +192,67 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
       </div>
 
       {/* Spots Table */}
-      <div className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
+      <div className="bg-white rounded-lg border border-ink/8 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-700">
+            <thead className="bg-mist">
               <tr>
                 <th className="px-6 py-3 text-left">
                   <input
                     type="checkbox"
                     checked={selectedSpots.length === currentSpots.length && currentSpots.length > 0}
                     onChange={toggleAllSpots}
-                    className="rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500"
+                    className="rounded border-ink/15 bg-mist text-accent-ink focus:ring-accent/50"
                   />
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Spot #
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Owner
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Apartment
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Elevator
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Registered
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-700">
+            <tbody className="divide-y divide-ink/8">
               {currentSpots.map((spot) => (
-                <tr key={spot.id} className="hover:bg-gray-700">
+                <tr key={spot.id} className="hover:bg-stone">
                   <td className="px-6 py-4">
                     <input
                       type="checkbox"
                       checked={selectedSpots.includes(spot.id)}
                       onChange={() => toggleSpotSelection(spot.id)}
-                      className="rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500"
+                      className="rounded border-ink/15 bg-mist text-accent-ink focus:ring-accent/50"
                     />
                   </td>
                   <td className="px-6 py-4">
-                    <div className="text-sm font-medium text-white">
+                    <div className="text-sm font-medium text-ink">
                       {spot.spot_number}
                     </div>
                   </td>
                   <td className="px-6 py-4">
-                    <div className="text-sm text-white">
+                    <div className="text-sm text-ink">
                       {spot.profiles?.full_name || 'Unknown'}
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-white">
+                  <td className="px-6 py-4 text-sm text-ink">
                     {spot.profiles?.apartment_number || 'Unknown'}
                   </td>
-                  <td className="px-6 py-4 text-sm text-white">
+                  <td className="px-6 py-4 text-sm text-ink">
                     {spot.location || 'Not specified'}
                   </td>
                   <td className="px-6 py-4">
@@ -264,7 +264,7 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
                       {spot.is_verified ? 'Verified' : 'Pending Approval'}
                     </span>
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-400">
+                  <td className="px-6 py-4 text-sm text-ink/55">
                     {new Date(spot.created_at ?? 0).toLocaleDateString()}
                   </td>
                   <td className="px-6 py-4">
@@ -273,7 +273,7 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
                         <button
                           onClick={() => handleSpotAction(spot.id, 'verify')}
                           disabled={loading === spot.id}
-                          className="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white px-2 py-1 rounded text-xs font-medium transition-colors"
+                          className="bg-accent hover:bg-accent-strong disabled:opacity-50 text-ink px-2 py-1 rounded text-xs font-medium transition-colors"
                         >
                           {loading === spot.id ? '...' : 'Approve'}
                         </button>
@@ -281,7 +281,7 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
                         <button
                           onClick={() => handleSpotAction(spot.id, 'unverify')}
                           disabled={loading === spot.id}
-                          className="bg-yellow-600 hover:bg-yellow-700 disabled:opacity-50 text-white px-2 py-1 rounded text-xs font-medium transition-colors"
+                          className="bg-amber-100 text-amber-900 hover:bg-amber-200 disabled:opacity-50 text-ink px-2 py-1 rounded text-xs font-medium transition-colors"
                         >
                           {loading === spot.id ? '...' : 'Reject'}
                         </button>
@@ -290,7 +290,7 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
                       <button
                         onClick={() => handleSpotAction(spot.id, 'delete')}
                         disabled={loading === spot.id}
-                        className="bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white px-2 py-1 rounded text-xs font-medium transition-colors"
+                        className="bg-red-50 text-red-700 ring-1 ring-red-200 hover:bg-red-100 disabled:opacity-50 text-ink px-2 py-1 rounded text-xs font-medium transition-colors"
                         title="Delete spot and all associated availabilities"
                       >
                         Delete
@@ -305,15 +305,15 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="bg-gray-700 px-6 py-3 flex items-center justify-between border-t border-gray-600">
-            <div className="text-sm text-gray-300">
+          <div className="bg-mist px-6 py-3 flex items-center justify-between border-t border-ink/15">
+            <div className="text-sm text-ink/70">
               Showing {startIndex + 1} to {Math.min(startIndex + itemsPerPage, filteredSpots.length)} of {filteredSpots.length} spots
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                 disabled={currentPage === 1}
-                className="px-3 py-1 bg-gray-600 hover:bg-gray-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded text-sm transition-colors"
+                className="px-3 py-1 bg-white ring-1 ring-ink/15 hover:bg-stone disabled:opacity-50 disabled:cursor-not-allowed text-ink rounded text-sm transition-colors"
               >
                 Previous
               </button>
@@ -329,8 +329,8 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
                       onClick={() => setCurrentPage(page)}
                       className={`px-3 py-1 rounded text-sm transition-colors ${
                         currentPage === page
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-gray-600 hover:bg-gray-500 text-gray-300'
+                          ? 'bg-accent text-ink'
+                          : 'bg-white ring-1 ring-ink/15 hover:bg-stone text-ink/70'
                       }`}
                     >
                       {page}
@@ -342,7 +342,7 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
               <button
                 onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                 disabled={currentPage === totalPages}
-                className="px-3 py-1 bg-gray-600 hover:bg-gray-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded text-sm transition-colors"
+                className="px-3 py-1 bg-white ring-1 ring-ink/15 hover:bg-stone disabled:opacity-50 disabled:cursor-not-allowed text-ink rounded text-sm transition-colors"
               >
                 Next
               </button>

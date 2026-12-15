@@ -1,26 +1,31 @@
-name: Deploy Mintlify Documentation
+name: Validate docs
 
+# Mintlify publishes the docs from GitHub through its GitHub app; this workflow
+# only checks that the docs, OpenAPI spec and site config are valid.
 on:
   push:
     branches:
       - main
     paths:
-      - 'mint.json'
+      - 'docs.json'
       - '**/*.mdx'
-      - 'openapi.yaml'
-      - 'openapi.json'
+      - '**/openapi.*'
+      - 'api-reference/**'
+      - '.github/workflows/mintlify.yml'
   pull_request:
     branches:
       - main
     paths:
-      - 'mint.json'
+      - 'docs.json'
       - '**/*.mdx'
-      - 'openapi.yaml'
-      - 'openapi.json'
+      - '**/openapi.*'
+      - 'api-reference/**'
+      - '.github/workflows/mintlify.yml'
 
 jobs:
-  deploy:
+  validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,22 +34,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-          cache: 'npm'
 
       - name: Install Mintlify CLI
         run: npm install -g mintlify
 
-      - name: Validate Mintlify Configuration
-        run: mintlify dev --check
-
-      - name: Deploy to Mintlify
-        if: github.ref == 'refs/heads/main'
-        run: mintlify deploy
-        env:
-          MINTLIFY_API_KEY: ${{ secrets.MINTLIFY_API_KEY }}
-
-      - name: Preview Documentation (PR)
-        if: github.event_name == 'pull_request'
-        run: |
-          echo "Documentation preview would be generated here"
-          echo "Add Mintlify preview deployment if available"
+      - name: Validate docs and OpenAPI spec
+        run: mintlify validate

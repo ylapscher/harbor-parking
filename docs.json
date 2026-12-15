@@ -1,0 +1,168 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "Harbor Parking API",
+  "colors": {
+    "primary": "#b8461a",
+    "light": "#ff7a3d",
+    "dark": "#0c1b2a"
+  },
+  "favicon": "/favicon.svg",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Getting Started",
+            "pages": [
+              "introduction",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/users",
+              "concepts/parking-spots",
+              "concepts/availability",
+              "concepts/claims"
+            ]
+          },
+          {
+            "group": "Developer Guides",
+            "pages": [
+              "guides/setup",
+              "guides/authentication-setup",
+              "guides/webhooks",
+              "guides/errors"
+            ]
+          },
+          {
+            "group": "Examples",
+            "pages": [
+              "examples/common-workflows",
+              "examples/mobile-app",
+              "examples/web-integration"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "API Documentation",
+            "pages": [
+              "api-reference/introduction",
+              "api-reference/authentication"
+            ]
+          },
+          {
+            "group": "Profile & Authentication",
+            "pages": [
+              "api-reference/profile/get-profile",
+              "api-reference/profile/update-profile"
+            ]
+          },
+          {
+            "group": "Dashboard",
+            "pages": [
+              "api-reference/dashboard/get-dashboard"
+            ]
+          },
+          {
+            "group": "Parking Spots",
+            "pages": [
+              "api-reference/parking-spots/list-spots",
+              "api-reference/parking-spots/create-spot",
+              "api-reference/parking-spots/update-spot",
+              "api-reference/parking-spots/delete-spot"
+            ]
+          },
+          {
+            "group": "Availabilities",
+            "pages": [
+              "api-reference/availabilities/list-availabilities",
+              "api-reference/availabilities/create-availability",
+              "api-reference/availabilities/update-availability",
+              "api-reference/availabilities/delete-availability"
+            ]
+          },
+          {
+            "group": "Claims",
+            "pages": [
+              "api-reference/claims/list-claims",
+              "api-reference/claims/create-claim",
+              "api-reference/claims/update-claim",
+              "api-reference/claims/release-claim",
+              "api-reference/claims/delete-claim"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "SDKs",
+        "groups": [
+          {
+            "group": "SDKs & Libraries",
+            "pages": [
+              "sdks/javascript",
+              "sdks/python",
+              "sdks/typescript"
+            ]
+          }
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Live Demo",
+          "href": "https://parking.lapscher.com",
+          "icon": "globe"
+        },
+        {
+          "anchor": "GitHub",
+          "href": "https://github.com/ylapscher/harbor-parking",
+          "icon": "github"
+        },
+        {
+          "anchor": "Community",
+          "href": "https://github.com/ylapscher/harbor-parking/discussions",
+          "icon": "comments"
+        }
+      ]
+    }
+  },
+  "api": {
+    "openapi": "openapi.yaml",
+    "playground": {
+      "display": "interactive"
+    },
+    "mdx": {
+      "server": "https://parking.lapscher.com/api",
+      "auth": {
+        "method": "bearer"
+      }
+    }
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Live App",
+        "href": "https://parking.lapscher.com"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "GitHub",
+      "href": "https://github.com/ylapscher/harbor-parking"
+    }
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/ylapscher/harbor-parking"
+    }
+  }
+}

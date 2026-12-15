@@ -61,23 +61,23 @@ export function SignupForm() {
 
   return (
     <div className="w-full max-w-md mx-auto">
-      <h1 className="text-2xl font-bold text-center mb-6 text-white">Sign Up</h1>
+      <h1 className="text-2xl font-bold text-center mb-6 text-ink">Sign Up</h1>
       
       <form onSubmit={handleSignup} className="space-y-4">
         {error && (
-          <div className="bg-red-900 border border-red-700 text-red-200 px-4 py-3 rounded">
+          <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded">
             {error}
           </div>
         )}
         
         {success && (
-          <div className="bg-green-900 border border-green-700 text-green-200 px-4 py-3 rounded">
+          <div className="bg-accent-soft border border-accent-ink/20 text-accent-ink px-4 py-3 rounded">
             {success}
           </div>
         )}
         
         <div>
-          <label htmlFor="fullName" className="block text-sm font-medium text-gray-200 mb-1">
+          <label htmlFor="fullName" className="block text-sm font-medium text-ink/80 mb-1">
             Full Name
           </label>
           <input
@@ -87,13 +87,13 @@ export function SignupForm() {
             value={formData.fullName}
             onChange={handleInputChange}
             required
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your full name"
           />
         </div>
         
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-200 mb-1">
+          <label htmlFor="email" className="block text-sm font-medium text-ink/80 mb-1">
             Email
           </label>
           <input
@@ -103,13 +103,13 @@ export function SignupForm() {
             value={formData.email}
             onChange={handleInputChange}
             required
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your email"
           />
         </div>
         
         <div>
-          <label htmlFor="apartmentNumber" className="block text-sm font-medium text-gray-200 mb-1">
+          <label htmlFor="apartmentNumber" className="block text-sm font-medium text-ink/80 mb-1">
             Apartment Number
           </label>
           <input
@@ -119,13 +119,13 @@ export function SignupForm() {
             value={formData.apartmentNumber}
             onChange={handleInputChange}
             required
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your apartment number"
           />
         </div>
         
         <div>
-          <label htmlFor="phoneNumber" className="block text-sm font-medium text-gray-200 mb-1">
+          <label htmlFor="phoneNumber" className="block text-sm font-medium text-ink/80 mb-1">
             Phone Number (Optional)
           </label>
           <input
@@ -134,13 +134,13 @@ export function SignupForm() {
             type="tel"
             value={formData.phoneNumber}
             onChange={handleInputChange}
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your phone number"
           />
         </div>
         
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-200 mb-1">
+          <label htmlFor="password" className="block text-sm font-medium text-ink/80 mb-1">
             Password
           </label>
           <input
@@ -150,7 +150,7 @@ export function SignupForm() {
             value={formData.password}
             onChange={handleInputChange}
             required
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your password"
           />
         </div>
@@ -158,7 +158,7 @@ export function SignupForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800 disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+          className="w-full bg-accent text-ink h-11 px-4 rounded-full hover:bg-accent-strong font-semibold transition focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-paper disabled:opacity-50 disabled:cursor-not-allowed font-medium"
         >
           {loading ? 'Creating account...' : 'Sign Up'}
         </button>
