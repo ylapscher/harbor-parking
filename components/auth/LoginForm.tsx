@@ -110,13 +110,13 @@ export function LoginForm() {
       
       <form action={handleLogin} className="space-y-4">
         {error && (
-          <div className="bg-red-900 border border-red-700 text-red-200 px-4 py-3 rounded">
+          <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded">
             {error}
           </div>
         )}
         
         <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-200 mb-1">
+          <label htmlFor="email" className="block text-sm font-medium text-ink/80 mb-1">
             Email
           </label>
           <input
@@ -126,13 +126,13 @@ export function LoginForm() {
             // value={email}
             // onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your email"
           />
         </div>
         
         <div>
-          <label htmlFor="password" className="block text-sm font-medium text-gray-200 mb-1">
+          <label htmlFor="password" className="block text-sm font-medium text-ink/80 mb-1">
             Password
           </label>
           <input
@@ -142,7 +142,7 @@ export function LoginForm() {
             // value={password}
             // onChange={(e) => setPassword(e.target.value)}
             required
-            className="w-full px-3 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your password"
           />
         </div>
@@ -150,7 +150,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-800 disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+          className="w-full bg-lime text-ink h-11 px-4 rounded-full hover:bg-lime-strong font-semibold transition focus:outline-none focus:ring-2 focus:ring-lime/50 focus:ring-offset-2 focus:ring-offset-paper disabled:opacity-50 disabled:cursor-not-allowed font-medium"
         >
           {loading ? 'Signing in...' : 'Sign In'}
         </button>

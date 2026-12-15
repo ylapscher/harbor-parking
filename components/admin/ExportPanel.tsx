@@ -206,15 +206,15 @@ export function ExportPanel({ users, spots, activities }: ExportPanelProps) {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-        <h2 className="text-xl font-bold text-white mb-4">Export & Reports</h2>
+      <div className="bg-white rounded-lg p-6 border border-ink/8">
+        <h2 className="text-xl font-bold text-ink mb-4">Export & Reports</h2>
         
         <div className="flex items-center gap-4 mb-4">
-          <label className="text-white font-medium">Export Format:</label>
+          <label className="text-ink font-medium">Export Format:</label>
           <select
             value={exportFormat}
             onChange={(e) => setExportFormat(e.target.value as 'csv' | 'json')}
-            className="px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50"
           >
             <option value="csv">CSV</option>
             <option value="json">JSON</option>
@@ -225,95 +225,95 @@ export function ExportPanel({ users, spots, activities }: ExportPanelProps) {
           <button
             onClick={() => handleExport('users')}
             disabled={loading === 'users'}
-            className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white p-4 rounded-lg text-left transition-colors"
+            className="bg-lime hover:bg-lime-strong disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
           >
             <h4 className="font-medium mb-1">Export Users</h4>
-            <p className="text-sm text-blue-200">{users.length} users</p>
-            {loading === 'users' && <p className="text-xs text-blue-300 mt-1">Exporting...</p>}
+            <p className="text-sm text-sky-900">{users.length} users</p>
+            {loading === 'users' && <p className="text-xs text-sky-800 mt-1">Exporting...</p>}
           </button>
 
           <button
             onClick={() => handleExport('spots')}
             disabled={loading === 'spots'}
-            className="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white p-4 rounded-lg text-left transition-colors"
+            className="bg-lime hover:bg-lime-strong disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
           >
             <h4 className="font-medium mb-1">Export Spots</h4>
-            <p className="text-sm text-green-200">{spots.length} spots</p>
-            {loading === 'spots' && <p className="text-xs text-green-300 mt-1">Exporting...</p>}
+            <p className="text-sm text-moss">{spots.length} spots</p>
+            {loading === 'spots' && <p className="text-xs text-moss mt-1">Exporting...</p>}
           </button>
 
           <button
             onClick={() => handleExport('activities')}
             disabled={loading === 'activities'}
-            className="bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white p-4 rounded-lg text-left transition-colors"
+            className="bg-ink hover:bg-ink-3 disabled:opacity-50 text-paper p-4 rounded-lg text-left transition-colors"
           >
             <h4 className="font-medium mb-1">Export Activities</h4>
-            <p className="text-sm text-purple-200">{activities.length} activities</p>
-            {loading === 'activities' && <p className="text-xs text-purple-300 mt-1">Exporting...</p>}
+            <p className="text-sm text-violet-900">{activities.length} activities</p>
+            {loading === 'activities' && <p className="text-xs text-violet-800 mt-1">Exporting...</p>}
           </button>
 
           <button
             onClick={() => handleExport('full')}
             disabled={loading === 'full'}
-            className="bg-yellow-600 hover:bg-yellow-700 disabled:opacity-50 text-white p-4 rounded-lg text-left transition-colors"
+            className="bg-amber-100 text-amber-900 hover:bg-amber-200 disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
           >
             <h4 className="font-medium mb-1">Full Report</h4>
-            <p className="text-sm text-yellow-200">Complete system data</p>
-            {loading === 'full' && <p className="text-xs text-yellow-300 mt-1">Generating...</p>}
+            <p className="text-sm text-amber-900">Complete system data</p>
+            {loading === 'full' && <p className="text-xs text-amber-800 mt-1">Generating...</p>}
           </button>
         </div>
       </div>
 
       {/* System Report Preview */}
-      <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-        <h3 className="text-lg font-semibold text-white mb-4">System Overview</h3>
+      <div className="bg-white rounded-lg p-6 border border-ink/8">
+        <h3 className="text-lg font-semibold text-ink mb-4">System Overview</h3>
         
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div className="bg-gray-700 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-gray-300">Users</h4>
-            <p className="text-2xl font-bold text-white">{report.summary.totalUsers}</p>
-            <p className="text-xs text-gray-400">
+          <div className="bg-mist rounded-lg p-4">
+            <h4 className="text-sm font-medium text-ink/70">Users</h4>
+            <p className="text-2xl font-bold text-ink">{report.summary.totalUsers}</p>
+            <p className="text-xs text-ink/55">
               {report.summary.approvedUsers} approved, {report.summary.pendingUsers} pending
             </p>
           </div>
 
-          <div className="bg-gray-700 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-gray-300">Parking Spots</h4>
-            <p className="text-2xl font-bold text-white">{report.summary.totalSpots}</p>
-            <p className="text-xs text-gray-400">
+          <div className="bg-mist rounded-lg p-4">
+            <h4 className="text-sm font-medium text-ink/70">Parking Spots</h4>
+            <p className="text-2xl font-bold text-ink">{report.summary.totalSpots}</p>
+            <p className="text-xs text-ink/55">
               {report.summary.verifiedSpots} verified, {report.summary.unverifiedSpots} unverified
             </p>
           </div>
 
-          <div className="bg-gray-700 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-gray-300">Activities</h4>
-            <p className="text-2xl font-bold text-white">{report.summary.totalActivities}</p>
-            <p className="text-xs text-gray-400">Total system activities</p>
+          <div className="bg-mist rounded-lg p-4">
+            <h4 className="text-sm font-medium text-ink/70">Activities</h4>
+            <p className="text-2xl font-bold text-ink">{report.summary.totalActivities}</p>
+            <p className="text-xs text-ink/55">Total system activities</p>
           </div>
 
-          <div className="bg-gray-700 rounded-lg p-4">
-            <h4 className="text-sm font-medium text-gray-300">Utilization</h4>
-            <p className="text-2xl font-bold text-white">
+          <div className="bg-mist rounded-lg p-4">
+            <h4 className="text-sm font-medium text-ink/70">Utilization</h4>
+            <p className="text-2xl font-bold text-ink">
               {report.summary.totalSpots > 0 
                 ? Math.round((report.summary.verifiedSpots / report.summary.totalSpots) * 100)
                 : 0}%
             </p>
-            <p className="text-xs text-gray-400">Spots verified</p>
+            <p className="text-xs text-ink/55">Spots verified</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Top Active Users */}
           <div>
-            <h4 className="text-lg font-medium text-white mb-3">Most Active Users</h4>
+            <h4 className="text-lg font-medium text-ink mb-3">Most Active Users</h4>
             <div className="space-y-2">
               {report.topActiveUsers.map((user) => (
-                <div key={user.id} className="flex items-center justify-between py-2 px-3 bg-gray-700 rounded">
+                <div key={user.id} className="flex items-center justify-between py-2 px-3 bg-mist rounded">
                   <div>
-                    <span className="text-white font-medium">{user.full_name}</span>
-                    <span className="text-gray-400 text-sm ml-2">({user.apartment_number})</span>
+                    <span className="text-ink font-medium">{user.full_name}</span>
+                    <span className="text-ink/55 text-sm ml-2">({user.apartment_number})</span>
                   </div>
-                  <span className="text-blue-400 font-medium">{user.claims_count || 0} claims</span>
+                  <span className="text-moss font-medium">{user.claims_count || 0} claims</span>
                 </div>
               ))}
             </div>
@@ -321,14 +321,14 @@ export function ExportPanel({ users, spots, activities }: ExportPanelProps) {
 
           {/* Recent Activities */}
           <div>
-            <h4 className="text-lg font-medium text-white mb-3">Recent Activity</h4>
+            <h4 className="text-lg font-medium text-ink mb-3">Recent Activity</h4>
             <div className="space-y-2">
               {report.recentActivities.map((activity, index) => (
-                <div key={`${activity.type}-${activity.id}-${index}`} className="py-2 px-3 bg-gray-700 rounded">
-                  <p className="text-white text-sm">{activity.description}</p>
+                <div key={`${activity.type}-${activity.id}-${index}`} className="py-2 px-3 bg-mist rounded">
+                  <p className="text-ink text-sm">{activity.description}</p>
                   <div className="flex items-center justify-between mt-1">
-                    <span className="text-gray-400 text-xs">{activity.user}</span>
-                    <span className="text-gray-400 text-xs">
+                    <span className="text-ink/55 text-xs">{activity.user}</span>
+                    <span className="text-ink/55 text-xs">
                       {new Date(activity.created_at).toLocaleDateString()}
                     </span>
                   </div>
@@ -340,10 +340,10 @@ export function ExportPanel({ users, spots, activities }: ExportPanelProps) {
       </div>
 
       {/* Export Instructions */}
-      <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-        <h3 className="text-lg font-semibold text-white mb-4">Export Information</h3>
+      <div className="bg-white rounded-lg p-6 border border-ink/8">
+        <h3 className="text-lg font-semibold text-ink mb-4">Export Information</h3>
         <div className="prose prose-sm prose-invert">
-          <ul className="text-gray-300 space-y-2">
+          <ul className="text-ink/70 space-y-2">
             <li><strong>CSV Format:</strong> Compatible with Excel, Google Sheets, and most data analysis tools</li>
             <li><strong>JSON Format:</strong> Machine-readable format for technical integrations and backup</li>
             <li><strong>Full Report:</strong> Comprehensive JSON export including summary statistics</li>

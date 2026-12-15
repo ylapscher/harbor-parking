@@ -169,18 +169,18 @@ export function AdminDashboard() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-900 p-4">
+      <div className="min-h-screen bg-paper p-4">
         <div className="max-w-7xl mx-auto space-y-6">
-          <div className="bg-gray-800 rounded-lg p-6 border border-gray-700 animate-pulse">
-            <div className="h-8 bg-gray-700 rounded w-1/4 mb-2"></div>
-            <div className="h-4 bg-gray-700 rounded w-1/2"></div>
+          <div className="bg-white rounded-lg p-6 border border-ink/8 animate-pulse">
+            <div className="h-8 bg-mist rounded w-1/4 mb-2"></div>
+            <div className="h-4 bg-mist rounded w-1/2"></div>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="bg-gray-800 rounded-lg p-6 border border-gray-700 animate-pulse">
-                <div className="h-6 bg-gray-700 rounded w-3/4 mb-4"></div>
-                <div className="h-4 bg-gray-700 rounded w-1/2"></div>
+              <div key={i} className="bg-white rounded-lg p-6 border border-ink/8 animate-pulse">
+                <div className="h-6 bg-mist rounded w-3/4 mb-4"></div>
+                <div className="h-4 bg-mist rounded w-1/2"></div>
               </div>
             ))}
           </div>
@@ -201,7 +201,7 @@ export function AdminDashboard() {
   return (
     <div className="space-y-6">
       {/* Tab Navigation */}
-      <div className="bg-gray-800 rounded-lg border border-gray-700">
+      <div className="bg-white rounded-lg border border-ink/8">
         <div className="flex overflow-x-auto">
           {tabs.map((tab) => (
             <button
@@ -209,8 +209,8 @@ export function AdminDashboard() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center space-x-2 px-6 py-4 text-sm font-medium whitespace-nowrap transition-colors ${
                 activeTab === tab.id
-                  ? 'text-blue-400 border-b-2 border-blue-400'
-                  : 'text-gray-300 hover:text-white'
+                  ? 'text-moss border-b-2 border-moss'
+                  : 'text-ink/70 hover:text-ink'
               }`}
             >
               <span>{tab.icon}</span>
@@ -225,82 +225,82 @@ export function AdminDashboard() {
         <div className="space-y-6">
           {/* Stats Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-              <h3 className="text-lg font-semibold text-white mb-2">Total Users</h3>
-              <p className="text-3xl font-bold text-blue-400">{stats.totalUsers}</p>
-              <p className="text-sm text-gray-400">Registered residents</p>
+            <div className="bg-white rounded-lg p-6 border border-ink/8">
+              <h3 className="text-lg font-semibold text-ink mb-2">Total Users</h3>
+              <p className="text-3xl font-bold text-moss">{stats.totalUsers}</p>
+              <p className="text-sm text-ink/55">Registered residents</p>
             </div>
 
-            <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-              <h3 className="text-lg font-semibold text-white mb-2">Pending Approvals</h3>
-              <p className="text-3xl font-bold text-yellow-400">{stats.pendingApprovals}</p>
-              <p className="text-sm text-gray-400">Awaiting admin review</p>
+            <div className="bg-white rounded-lg p-6 border border-ink/8">
+              <h3 className="text-lg font-semibold text-ink mb-2">Pending Approvals</h3>
+              <p className="text-3xl font-bold text-amber-700">{stats.pendingApprovals}</p>
+              <p className="text-sm text-ink/55">Awaiting admin review</p>
             </div>
 
-            <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-              <h3 className="text-lg font-semibold text-white mb-2">Parking Spots</h3>
-              <p className="text-3xl font-bold text-green-400">{stats.totalSpots}</p>
-              <p className="text-sm text-gray-400">
+            <div className="bg-white rounded-lg p-6 border border-ink/8">
+              <h3 className="text-lg font-semibold text-ink mb-2">Parking Spots</h3>
+              <p className="text-3xl font-bold text-moss">{stats.totalSpots}</p>
+              <p className="text-sm text-ink/55">
                 {stats.unverifiedSpots} unverified
               </p>
             </div>
 
-            <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-              <h3 className="text-lg font-semibold text-white mb-2">Active Claims</h3>
-              <p className="text-3xl font-bold text-purple-400">{stats.activeClaims}</p>
-              <p className="text-sm text-gray-400">
+            <div className="bg-white rounded-lg p-6 border border-ink/8">
+              <h3 className="text-lg font-semibold text-ink mb-2">Active Claims</h3>
+              <p className="text-3xl font-bold text-violet-700">{stats.activeClaims}</p>
+              <p className="text-sm text-ink/55">
                 {stats.totalClaims} total claims
               </p>
             </div>
           </div>
 
           {/* Quick Actions */}
-          <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
-            <h3 className="text-xl font-bold text-white mb-4">Quick Actions</h3>
+          <div className="bg-white rounded-lg p-6 border border-ink/8">
+            <h3 className="text-xl font-bold text-ink mb-4">Quick Actions</h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <button
                 onClick={() => setActiveTab('users')}
-                className="bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-lg text-left transition-colors"
+                className="bg-lime hover:bg-lime-strong text-ink font-semibold p-4 rounded-lg text-left transition-colors"
               >
                 <h4 className="font-medium">Review Pending Users</h4>
-                <p className="text-sm text-blue-200">{stats.pendingApprovals} users waiting</p>
+                <p className="text-sm text-sky-900">{stats.pendingApprovals} users waiting</p>
               </button>
 
               <button
                 onClick={() => setActiveTab('spots')}
-                className="bg-green-600 hover:bg-green-700 text-white p-4 rounded-lg text-left transition-colors"
+                className="bg-lime hover:bg-lime-strong text-ink font-semibold p-4 rounded-lg text-left transition-colors"
               >
                 <h4 className="font-medium">Verify Parking Spots</h4>
-                <p className="text-sm text-green-200">{stats.unverifiedSpots} spots to verify</p>
+                <p className="text-sm text-moss">{stats.unverifiedSpots} spots to verify</p>
               </button>
 
               <button
                 onClick={() => setActiveTab('export')}
-                className="bg-purple-600 hover:bg-purple-700 text-white p-4 rounded-lg text-left transition-colors"
+                className="bg-ink hover:bg-ink-3 text-paper p-4 rounded-lg text-left transition-colors"
               >
                 <h4 className="font-medium">Generate Reports</h4>
-                <p className="text-sm text-purple-200">Export system data</p>
+                <p className="text-sm text-violet-900">Export system data</p>
               </button>
             </div>
           </div>
 
           {/* Recent Activity Preview */}
-          <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+          <div className="bg-white rounded-lg p-6 border border-ink/8">
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-xl font-bold text-white">Recent Activity</h3>
+              <h3 className="text-xl font-bold text-ink">Recent Activity</h3>
               <button
                 onClick={() => setActiveTab('activity')}
-                className="text-blue-400 hover:text-blue-300 text-sm font-medium"
+                className="text-moss hover:text-sky-800 text-sm font-medium"
               >
                 View All →
               </button>
             </div>
             <div className="space-y-3">
               {recentActivity.slice(0, 5).map((activity) => (
-                <div key={`${activity.type}-${activity.id}`} className="flex items-center justify-between py-2 border-b border-gray-700 last:border-b-0">
+                <div key={`${activity.type}-${activity.id}`} className="flex items-center justify-between py-2 border-b border-ink/8 last:border-b-0">
                   <div>
-                    <p className="text-white text-sm">{String(activity.description)}</p>
-                    <p className="text-gray-400 text-xs">
+                    <p className="text-ink text-sm">{String(activity.description)}</p>
+                    <p className="text-ink/55 text-xs">
                       by {String(activity.user)} • {new Date(String(activity.created_at)).toLocaleDateString()}
                     </p>
                   </div>

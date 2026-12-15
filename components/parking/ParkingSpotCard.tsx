@@ -1,8 +1,13 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { ArrowUpRight, CalendarClock, MapPin, Trash2, Zap } from 'lucide-react'
 import { ParkingSpotWithOwner, AvailabilityWithSpot } from '@/types'
 import { createSupabaseBrowserClient } from '@/lib/supabase/client'
+import { Badge } from '@/components/ui/Badge'
+import { Button } from '@/components/ui/Button'
+import { formatWhen, isLive, relativeWindow, windowProgress } from '@/lib/parking/format'
+import { cn } from '@/utils/cn'
 
 interface ParkingSpotCardProps {
   spot?: ParkingSpotWithOwner
@@ -14,6 +19,12 @@ interface ParkingSpotCardProps {
   showActions?: boolean
   loading?: boolean
   disabled?: boolean
+  /** Demo mode: skip the live Supabase check for confirmed claims. */
+  skipClaimCheck?: boolean
+  /** The owner's current sharing window, shown on "my spot" cards. */
+  ownerWindow?: AvailabilityWithSpot | null
+  ev?: boolean
+  highlighted?: boolean
 }
 
 export function ParkingSpotCard({
@@ -25,18 +36,21 @@ export function ParkingSpotCard({
   isOwner = false,
   showActions = true,
   loading = false,
-  disabled = false
+  disabled = false,
+  skipClaimCheck = false,
+  ownerWindow,
+  ev,
+  highlighted,
 }: ParkingSpotCardProps) {
   const [claiming, setClaiming] = useState(false)
   const [hasConfirmedClaim, setHasConfirmedClaim] = useState(false)
   const [checkingClaims, setCheckingClaims] = useState(false)
 
-  const supabase = createSupabaseBrowserClient()
-
   // Check if there are any confirmed claims for this availability
   useEffect(() => {
-    if (!availability || isOwner) return
+    if (!availability || isOwner || skipClaimCheck) return
 
+    const supabase = createSupabaseBrowserClient()
     const checkConfirmedClaims = async () => {
       setCheckingClaims(true)
       try {
@@ -45,7 +59,7 @@ export function ParkingSpotCard({
           .select('id')
           .eq('availability_id', availability.id)
           .eq('status', 'confirmed')
-        
+
         setHasConfirmedClaim(Boolean(claims && claims.length > 0))
       } catch (error) {
         console.error('Error checking claims:', error)
@@ -55,7 +69,7 @@ export function ParkingSpotCard({
     }
 
     checkConfirmedClaims()
-  }, [availability, isOwner, supabase])
+  }, [availability, isOwner, skipClaimCheck])
 
   const handleClaim = async () => {
     if (!availability || !onClaim) return
@@ -70,162 +84,143 @@ export function ParkingSpotCard({
   const spotData = spot || availability?.parking_spots
   if (!spotData) return null
 
-  const formatTime = (timeString: string) => {
-    const date = new Date(timeString)
-    const now = new Date()
-    const isToday = date.toDateString() === now.toDateString()
-    const isTomorrow = date.toDateString() === new Date(now.getTime() + 24 * 60 * 60 * 1000).toDateString()
-    
-    const timeStr = date.toLocaleTimeString('en-US', {
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true
-    })
-    
-    if (isToday) {
-      return `Today at ${timeStr}`
-    } else if (isTomorrow) {
-      return `Tomorrow at ${timeStr}`
-    } else {
-      return date.toLocaleDateString('en-US', {
-        weekday: 'short',
-        month: 'short',
-        day: 'numeric',
-        hour: 'numeric',
-        minute: '2-digit',
-        hour12: true
-      })
-    }
-  }
-
+  const slot = availability ?? ownerWindow ?? null
   const isAvailable = availability?.is_active && new Date(availability.end_time) > new Date()
   const isExpired = availability && new Date(availability.end_time) <= new Date()
+  const live = slot ? isLive(slot.start_time, slot.end_time) : false
+  const progress = slot ? windowProgress(slot.start_time, slot.end_time) : 0
 
   if (loading) {
     return (
-      <div className="bg-gray-800 rounded-lg p-6 border border-gray-700 animate-pulse">
-        <div className="flex justify-between items-start mb-4">
-          <div className="h-6 bg-gray-700 rounded w-20"></div>
-          <div className="h-5 bg-gray-700 rounded w-16"></div>
+      <div className="animate-pulse rounded-2xl border border-ink/8 bg-white p-5">
+        <div className="mb-4 flex justify-between">
+          <div className="h-7 w-20 rounded bg-stone" />
+          <div className="h-5 w-16 rounded-full bg-stone" />
         </div>
         <div className="space-y-2">
-          <div className="h-4 bg-gray-700 rounded w-3/4"></div>
-          <div className="h-4 bg-gray-700 rounded w-1/2"></div>
+          <div className="h-4 w-3/4 rounded bg-stone" />
+          <div className="h-4 w-1/2 rounded bg-stone" />
         </div>
-        <div className="mt-4 h-10 bg-gray-700 rounded"></div>
+        <div className="mt-5 h-10 rounded-full bg-stone" />
       </div>
     )
   }
 
+  const status = (() => {
+    if (isOwner) {
+      if (!spotData.is_verified) return <Badge tone="pending" dot>Pending verification</Badge>
+      if (ownerWindow) return <Badge tone="available" dot>Shared</Badge>
+      return <Badge tone="owner">Your spot</Badge>
+    }
+    if (hasConfirmedClaim) return <Badge tone="claimed">Claimed</Badge>
+    if (isAvailable) return <Badge tone="available" dot>{live ? 'Open now' : 'Upcoming'}</Badge>
+    if (isExpired) return <Badge tone="neutral">Expired</Badge>
+    return <Badge tone="danger">Unavailable</Badge>
+  })()
+
   return (
-    <div className="bg-gray-800 rounded-lg p-6 border border-gray-700 hover:border-gray-600 transition-colors">
-      <div className="flex justify-between items-start mb-4">
-        <div className="flex items-center space-x-2">
-          <h3 className="text-lg font-semibold text-white">
-            Spot {spotData.spot_number}
+    <div
+      className={cn(
+        'group flex flex-col rounded-2xl border border-ink/8 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/15 hover:shadow-[0_12px_30px_-12px_rgb(8_11_4/0.18)]',
+        highlighted && 'ring-2 ring-lime ring-offset-2 ring-offset-paper'
+      )}
+    >
+      <div className="mb-4 flex items-start justify-between gap-3">
+        <div>
+          <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink/45">Spot</p>
+          <h3 className="flex items-center gap-1.5 font-mono text-2xl font-semibold tracking-tight text-ink">
+            {spotData.spot_number}
+            {ev && <Zap className="h-4 w-4 text-moss" aria-label="EV charger" />}
           </h3>
-          {spotData.location && (
-            <span className="text-sm text-gray-400">
-              ({spotData.location})
-            </span>
-          )}
         </div>
-        
-        {/* Status indicator */}
-        <div className="flex items-center space-x-2">
-          {isOwner && (
-            <span className="bg-blue-100 text-blue-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
-              Your Spot
-            </span>
-          )}
-          {availability && (
-            <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full ${
-              hasConfirmedClaim
-                ? 'bg-red-100 text-red-800'
-                : isAvailable 
-                ? 'bg-green-100 text-green-800' 
-                : isExpired
-                ? 'bg-gray-100 text-gray-800'
-                : 'bg-red-100 text-red-800'
-            }`}>
-              {hasConfirmedClaim ? 'Claimed' : isAvailable ? 'Available' : isExpired ? 'Expired' : 'Unavailable'}
-            </span>
-          )}
-        </div>
+        {status}
       </div>
 
-      {/* Owner info */}
-      {!isOwner && spotData.profiles && (
-        <div className="mb-3">
-          <p className="text-sm text-gray-400">
-            Owner: {spotData.profiles.full_name} (Apt {spotData.profiles.apartment_number})
+      <div className="space-y-1.5 text-sm text-ink/60">
+        {spotData.location && (
+          <p className="flex items-center gap-2">
+            <MapPin className="h-3.5 w-3.5 shrink-0 text-ink/35" />
+            Near {spotData.location}
           </p>
+        )}
+        {!isOwner && spotData.profiles && (
+          <p className="flex items-center gap-2">
+            <span className="grid h-3.5 w-3.5 shrink-0 place-items-center rounded-full bg-stone text-[8px] font-bold text-ink/60">
+              {spotData.profiles.full_name?.[0] ?? '?'}
+            </span>
+            {spotData.profiles.full_name} · Apt {spotData.profiles.apartment_number}
+          </p>
+        )}
+      </div>
+
+      {slot && (
+        <div className="mt-4 rounded-xl bg-mist p-3 ring-1 ring-inset ring-ink/5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="flex items-center gap-1.5 font-medium text-ink/70">
+              <CalendarClock className="h-3.5 w-3.5" />
+              {relativeWindow(slot.start_time, slot.end_time)}
+            </span>
+            <span className="text-ink/45">{formatWhen(slot.end_time).replace(/^Today /, '')}</span>
+          </div>
+          <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-ink/8">
+            <div
+              className={cn('h-full rounded-full', live ? 'bg-lime' : 'bg-ink/20')}
+              style={{ width: `${Math.max(live ? 6 : 0, progress * 100)}%` }}
+            />
+          </div>
+          <div className="mt-1.5 flex justify-between text-[11px] text-ink/40">
+            <span>{formatWhen(slot.start_time)}</span>
+            <span>{formatWhen(slot.end_time)}</span>
+          </div>
+          {slot.notes && <p className="mt-2 text-xs leading-relaxed text-ink/60">“{slot.notes}”</p>}
         </div>
       )}
 
-      {/* Availability info */}
-      {availability && (
-        <div className="mb-4 p-3 bg-gray-700 rounded-md">
-          <div className="flex justify-between items-center mb-2">
-            <span className="text-sm font-medium text-gray-300">Available Window</span>
-          </div>
-          <div className="text-sm text-gray-400">
-            <div className="flex flex-col space-y-1">
-              <span>Available from {formatTime(availability.start_time)}</span>
-              <span>until {formatTime(availability.end_time)}</span>
-            </div>
-          </div>
-          {availability.notes && (
-            <div className="mt-2 text-sm text-gray-400">
-              <span className="font-medium">Notes:</span> {availability.notes}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* Actions */}
       {showActions && (
-        <div className="flex flex-col sm:flex-row gap-2">
+        <div className="mt-auto flex gap-2 pt-5">
           {isOwner ? (
             <>
-              <button
+              <Button
+                size="sm"
+                variant={spotData.is_verified ? 'ink' : 'outline'}
+                className="flex-1"
                 onClick={() => onToggleAvailability?.(spotData.id)}
                 disabled={!spotData.is_verified}
                 title={!spotData.is_verified ? 'Spot pending admin approval' : ''}
-                className={`flex-1 px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                  spotData.is_verified 
-                    ? 'bg-blue-600 hover:bg-blue-700 text-white' 
-                    : 'bg-gray-500 text-gray-300 cursor-not-allowed'
-                }`}
               >
-                {availability?.is_active ? 'Update Availability' : 'Set Available'}
-              </button>
-              <button
+                {ownerWindow ? 'Edit window' : 'Share this spot'}
+              </Button>
+              <Button
+                size="icon"
+                variant="outline"
+                aria-label={`Remove spot ${spotData.spot_number}`}
+                className="hover:border-red-200 hover:bg-red-50 hover:text-red-700"
                 onClick={() => {
                   if (!onDeleteSpot) return
                   if (confirm(`Remove Spot ${spotData.spot_number}? This cannot be undone.`)) {
                     onDeleteSpot(spotData.id)
                   }
                 }}
-                className="flex-1 bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-md text-sm font-medium transition-colors"
               >
-                Remove Spot
-              </button>
+                <Trash2 className="h-4 w-4" />
+              </Button>
             </>
           ) : (
             <>
               {availability && isAvailable && !hasConfirmedClaim && (
-                <button
+                <Button
+                  size="sm"
+                  className="flex-1"
                   onClick={handleClaim}
-                  disabled={claiming || hasConfirmedClaim || checkingClaims || disabled}
-                  className="flex-1 bg-green-600 hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-4 py-2 rounded-md text-sm font-medium transition-colors"
+                  disabled={claiming || checkingClaims || disabled}
                 >
-                  {claiming ? 'Claiming...' : checkingClaims ? 'Checking...' : hasConfirmedClaim ? 'Claimed' : 'Claim Spot'}
-                </button>
+                  {claiming ? 'Claiming…' : checkingClaims ? 'Checking…' : 'Claim spot'}
+                  {!claiming && !checkingClaims && <ArrowUpRight className="h-4 w-4" />}
+                </Button>
               )}
               {availability && isAvailable && hasConfirmedClaim && (
-                <div className="flex-1 bg-red-600 text-white px-4 py-2 rounded-md text-sm font-medium text-center">
-                  Already Claimed
+                <div className="flex-1 rounded-full bg-stone px-4 py-2 text-center text-sm font-medium text-ink/50">
+                  Already claimed
                 </div>
               )}
             </>

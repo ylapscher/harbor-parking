@@ -125,26 +125,26 @@ export function UserManagementTable({ users, onRefresh }: UserManagementTablePro
   return (
     <div className="space-y-6">
       {/* Header and Controls */}
-      <div className="bg-gray-800 rounded-lg p-6 border border-gray-700">
+      <div className="bg-white rounded-lg p-6 border border-ink/8">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
-          <h2 className="text-xl font-bold text-white">User Management</h2>
+          <h2 className="text-xl font-bold text-ink">User Management</h2>
           
           {selectedUsers.length > 0 && (
             <div className="flex items-center gap-2">
-              <span className="text-sm text-gray-300">
+              <span className="text-sm text-ink/70">
                 {selectedUsers.length} selected
               </span>
               <button
                 onClick={() => handleBulkAction('approve')}
                 disabled={loading === 'bulk'}
-                className="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white px-3 py-1 rounded text-sm font-medium transition-colors"
+                className="bg-lime hover:bg-lime-strong disabled:opacity-50 text-ink px-3 py-1 rounded text-sm font-medium transition-colors"
               >
                 Bulk Approve
               </button>
               <button
                 onClick={() => handleBulkAction('reject')}
                 disabled={loading === 'bulk'}
-                className="bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white px-3 py-1 rounded text-sm font-medium transition-colors"
+                className="bg-red-50 text-red-700 ring-1 ring-red-200 hover:bg-red-100 disabled:opacity-50 text-ink px-3 py-1 rounded text-sm font-medium transition-colors"
               >
                 Bulk Reject
               </button>
@@ -159,14 +159,14 @@ export function UserManagementTable({ users, onRefresh }: UserManagementTablePro
               placeholder="Search users by name, email, or apartment..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 placeholder-gray-400"
+              className="w-full px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
             />
           </div>
           
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | 'pending' | 'approved' | 'admin')}
-            className="px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40"
           >
             <option value="all">All Users</option>
             <option value="pending">Pending Approval</option>
@@ -177,62 +177,62 @@ export function UserManagementTable({ users, onRefresh }: UserManagementTablePro
       </div>
 
       {/* Users Table */}
-      <div className="bg-gray-800 rounded-lg border border-gray-700 overflow-hidden">
+      <div className="bg-white rounded-lg border border-ink/8 overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-700">
+            <thead className="bg-mist">
               <tr>
                 <th className="px-6 py-3 text-left">
                   <input
                     type="checkbox"
                     checked={selectedUsers.length === currentUsers.length && currentUsers.length > 0}
                     onChange={toggleAllUsers}
-                    className="rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500"
+                    className="rounded border-ink/15 bg-mist text-moss focus:ring-lime/50"
                   />
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   User
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Apartment
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Status
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Spots
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Claims
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Joined
                 </th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-300 uppercase tracking-wider">
+                <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
                   Actions
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-700">
+            <tbody className="divide-y divide-ink/8">
               {currentUsers.map((user) => (
-                <tr key={user.id} className="hover:bg-gray-700">
+                <tr key={user.id} className="hover:bg-stone">
                   <td className="px-6 py-4">
                     <input
                       type="checkbox"
                       checked={selectedUsers.includes(user.id)}
                       onChange={() => toggleUserSelection(user.id)}
-                      className="rounded border-gray-600 bg-gray-700 text-blue-600 focus:ring-blue-500"
+                      className="rounded border-ink/15 bg-mist text-moss focus:ring-lime/50"
                     />
                   </td>
                   <td className="px-6 py-4">
                     <div>
-                      <div className="text-sm font-medium text-white">
+                      <div className="text-sm font-medium text-ink">
                         {user.full_name || 'No name provided'}
                       </div>
-                      <div className="text-sm text-gray-400">{user.email}</div>
+                      <div className="text-sm text-ink/55">{user.email}</div>
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-white">
+                  <td className="px-6 py-4 text-sm text-ink">
                     {user.apartment_number}
                   </td>
                   <td className="px-6 py-4">
@@ -251,13 +251,13 @@ export function UserManagementTable({ users, onRefresh }: UserManagementTablePro
                       )}
                     </div>
                   </td>
-                  <td className="px-6 py-4 text-sm text-white">
+                  <td className="px-6 py-4 text-sm text-ink">
                     {user.parking_spots_count || 0}
                   </td>
-                  <td className="px-6 py-4 text-sm text-white">
+                  <td className="px-6 py-4 text-sm text-ink">
                     {user.claims_count || 0}
                   </td>
-                  <td className="px-6 py-4 text-sm text-gray-400">
+                  <td className="px-6 py-4 text-sm text-ink/55">
                     {new Date(user.created_at).toLocaleDateString()}
                   </td>
                   <td className="px-6 py-4">
@@ -267,14 +267,14 @@ export function UserManagementTable({ users, onRefresh }: UserManagementTablePro
                           <button
                             onClick={() => handleUserAction(user.id, 'approve')}
                             disabled={loading === user.id}
-                            className="bg-green-600 hover:bg-green-700 disabled:opacity-50 text-white px-2 py-1 rounded text-xs font-medium transition-colors"
+                            className="bg-lime hover:bg-lime-strong disabled:opacity-50 text-ink px-2 py-1 rounded text-xs font-medium transition-colors"
                           >
                             {loading === user.id ? '...' : 'Approve'}
                           </button>
                           <button
                             onClick={() => handleUserAction(user.id, 'reject')}
                             disabled={loading === user.id}
-                            className="bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white px-2 py-1 rounded text-xs font-medium transition-colors"
+                            className="bg-red-50 text-red-700 ring-1 ring-red-200 hover:bg-red-100 disabled:opacity-50 text-ink px-2 py-1 rounded text-xs font-medium transition-colors"
                           >
                             Reject
                           </button>
@@ -285,7 +285,7 @@ export function UserManagementTable({ users, onRefresh }: UserManagementTablePro
                         <button
                           onClick={() => handleUserAction(user.id, 'make_admin')}
                           disabled={loading === user.id}
-                          className="bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white px-2 py-1 rounded text-xs font-medium transition-colors"
+                          className="bg-lime hover:bg-lime-strong disabled:opacity-50 text-ink px-2 py-1 rounded text-xs font-medium transition-colors"
                         >
                           Make Admin
                         </button>
@@ -295,7 +295,7 @@ export function UserManagementTable({ users, onRefresh }: UserManagementTablePro
                         <button
                           onClick={() => handleUserAction(user.id, 'remove_admin')}
                           disabled={loading === user.id}
-                          className="bg-gray-600 hover:bg-gray-700 disabled:opacity-50 text-white px-2 py-1 rounded text-xs font-medium transition-colors"
+                          className="bg-white ring-1 ring-ink/15 hover:bg-stone disabled:opacity-50 text-ink px-2 py-1 rounded text-xs font-medium transition-colors"
                         >
                           Remove Admin
                         </button>
@@ -310,15 +310,15 @@ export function UserManagementTable({ users, onRefresh }: UserManagementTablePro
 
         {/* Pagination */}
         {totalPages > 1 && (
-          <div className="bg-gray-700 px-6 py-3 flex items-center justify-between border-t border-gray-600">
-            <div className="text-sm text-gray-300">
+          <div className="bg-mist px-6 py-3 flex items-center justify-between border-t border-ink/15">
+            <div className="text-sm text-ink/70">
               Showing {startIndex + 1} to {Math.min(startIndex + itemsPerPage, filteredUsers.length)} of {filteredUsers.length} users
             </div>
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setCurrentPage(prev => Math.max(prev - 1, 1))}
                 disabled={currentPage === 1}
-                className="px-3 py-1 bg-gray-600 hover:bg-gray-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded text-sm transition-colors"
+                className="px-3 py-1 bg-white ring-1 ring-ink/15 hover:bg-stone disabled:opacity-50 disabled:cursor-not-allowed text-ink rounded text-sm transition-colors"
               >
                 Previous
               </button>
@@ -334,8 +334,8 @@ export function UserManagementTable({ users, onRefresh }: UserManagementTablePro
                       onClick={() => setCurrentPage(page)}
                       className={`px-3 py-1 rounded text-sm transition-colors ${
                         currentPage === page
-                          ? 'bg-blue-600 text-white'
-                          : 'bg-gray-600 hover:bg-gray-500 text-gray-300'
+                          ? 'bg-lime text-ink'
+                          : 'bg-white ring-1 ring-ink/15 hover:bg-stone text-ink/70'
                       }`}
                     >
                       {page}
@@ -347,7 +347,7 @@ export function UserManagementTable({ users, onRefresh }: UserManagementTablePro
               <button
                 onClick={() => setCurrentPage(prev => Math.min(prev + 1, totalPages))}
                 disabled={currentPage === totalPages}
-                className="px-3 py-1 bg-gray-600 hover:bg-gray-500 disabled:opacity-50 disabled:cursor-not-allowed text-white rounded text-sm transition-colors"
+                className="px-3 py-1 bg-white ring-1 ring-ink/15 hover:bg-stone disabled:opacity-50 disabled:cursor-not-allowed text-ink rounded text-sm transition-colors"
               >
                 Next
               </button>
