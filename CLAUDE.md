@@ -10,10 +10,11 @@ This is the "Harbor Parking" - a Resident Parking Spot Sharing Platform built wi
 
 ## Technology Stack
 
-- **Frontend**: Next.js 15.4.5 with App Router
+- **Frontend**: Next.js 15.4.10 with App Router, React 19
 - **Language**: TypeScript 5
 - **Styling**: Tailwind CSS v4 with PostCSS
 - **Fonts**: Geist Sans and Geist Mono
+- **UI primitives**: `class-variance-authority` + `tailwind-merge` (`utils/cn.ts`), icons from `lucide-react`
 - **Linting**: ESLint with Next.js configuration
 - **Backend**: Supabase with Row Level Security and authentication
 - **Database**: PostgreSQL with Supabase managed hosting
@@ -34,6 +35,9 @@ npm start
 
 # Run ESLint
 npm run lint
+
+# Type-check
+npm run typecheck
 ```
 
 ## Environment Setup
@@ -41,8 +45,10 @@ npm run lint
 1. Copy `.env.local.template` to `.env.local`
 2. Fill in your Supabase project credentials:
    - `NEXT_PUBLIC_SUPABASE_URL` - Your Supabase project URL
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Your Supabase anon/public key
-   - Optional: `SUPABASE_SERVICE_ROLE_KEY` for admin operations
+   - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` - Your Supabase publishable (anon) key
+   - Optional: `SUPABASE_SECRET_KEY` (or legacy `SUPABASE_SERVICE_ROLE_KEY`) for admin operations
+
+Without the two public Supabase values the app still builds and runs: `lib/supabase/config.ts` exposes `isSupabaseConfigured`, and the root layout, `AuthProvider` and auth modal skip Supabase when it is false. The marketing site (`/`) and the demo (`/demo`) need no backend.
 
 ## Project Architecture
 
@@ -71,18 +77,24 @@ The application implements all core business requirements:
 ## File Structure
 
 - `app/` - Next.js App Router pages
-  - `auth/` - Authentication pages (login, signup, verify)
+  - `page.tsx` - Marketing landing page (composed from `components/marketing/*`)
+  - `demo/` - Public, client-only interactive demo (seeded data, resident + admin roles)
+  - `signup/`, `reset-password/` - Auth pages
   - `dashboard/` - Main user dashboard
   - `profile/` - User profile management
   - `admin/` - Admin interface for user/spot management
 - `components/` - React components organized by feature
-  - `ui/` - Reusable UI components
+  - `ui/` - Design-system primitives (Button, Badge, Card, Modal, Field, Container/SectionHeading, Logo)
+  - `marketing/` - Landing page sections (Hero, MapShowcase, Features, Managers, Tech, FAQ, Footer, AuthModal)
   - `auth/` - Authentication components (LoginForm, SignupForm, LogoutButton)
-  - `parking/` - Parking-related components (ParkingSpotCard, AvailabilityToggle, SpotClaimModal)
-  - `layout/` - Layout components (Navigation)
-  - `dashboard/` - Dashboard-specific components
+  - `parking/` - GarageMap, ParkingSpotCard, AvailabilityToggle, SpotClaimModal. The modals accept optional `claimHandler`/`saveHandler` overrides (used by the demo); without them they call the live API
+  - `layout/` - `AppHeader` (presentational) and `Navigation` (auth-aware wrapper)
+  - `dashboard/` - `Dashboard` (Supabase data container) + `DashboardView` (pure UI shared with the demo)
+  - `demo/` - `DemoApp` (in-memory state + handlers), `DemoAdmin`, `DemoClient` (client-only loader)
 - `lib/` - Library code and configurations
-  - `supabase/` - Supabase client and auth utilities
+  - `supabase/` - Supabase clients, auth utilities, and `config.ts` (`isSupabaseConfigured`)
+  - `parking/` - `format.ts` (time-window formatting) and `map.ts` (`buildMapSpots` for the garage map)
+  - `demo/data.ts` - Seeded demo building, generated relative to the current time
   - `utils.ts` - Utility functions
 - `types/` - TypeScript type definitions
   - `database.ts` - Supabase generated types
@@ -91,7 +103,8 @@ The application implements all core business requirements:
 - `hooks/` - Custom React hooks
   - `useAuth.ts` - Authentication state management
 - `middleware.ts` - Next.js middleware for auth protection
-- `openapi.json` & `openapi.yaml` - Complete API specification
+- `openapi.yaml` (and `api-reference/openapi.json`) - Complete API specification
+- `public/images/` - Unsplash photography (see `CREDITS.md`); `docs/screenshots/` - README screenshots
 - `BUSINESS_REQUIREMENTS.md` - Business requirements and specs
 
 ## Development Guidelines
@@ -100,12 +113,15 @@ The application implements all core business requirements:
 - Path aliases configured: `@/*` maps to project root
 - ESLint extends Next.js core-web-vitals and TypeScript rules
 - Follow Next.js App Router patterns for all pages and components
-- Mobile-first responsive design with dark theme
+- Mobile-first responsive design. Light "ink on paper" theme with a lime accent, defined as Tailwind v4 `@theme` tokens in `app/globals.css` (`ink`, `paper`, `stone`, `mist`, `lime`, `lime-strong`, `lime-soft`, `moss`). Reserve lime for "available/go" states and primary actions, and use `moss` for green text on light backgrounds
+- Prefer the `components/ui` primitives over ad-hoc class strings
 - Real-time updates and optimistic UI patterns
 - Error handling with user-friendly feedback
 - Form validation and loading states throughout
 
 ## Recent Updates
+
+- **Portfolio redesign**: New Parkade-inspired marketing site with photography, interactive garage map, a public `/demo`, a light design system across the app, and a rewritten README
 
 - **Dashboard Error Handling**: Fixed parking spot addition with proper error messages and success feedback
 - **OpenAPI Documentation**: Complete API specification with TypeScript types

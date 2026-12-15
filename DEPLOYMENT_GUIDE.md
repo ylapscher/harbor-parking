@@ -84,7 +84,7 @@ This guide covers deploying Harbor Parking to production environments with compr
 **Environment Variables for Production:**
 ```env
 NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=your_production_anon_key
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your_production_publishable_key
 SUPABASE_SERVICE_ROLE_KEY=your_production_service_key
 ```
 
