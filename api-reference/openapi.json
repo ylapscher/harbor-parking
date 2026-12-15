@@ -817,7 +817,7 @@
             }
           },
           "400": {
-            "description": "Bad request - claim cannot be released",
+            "description": "Bad request - claim cannot be released (missing claim ID, invalid action, claim not confirmed, or availability window expired)",
             "content": {
               "application/json": {
                 "schema": {
@@ -825,12 +825,7 @@
                   "properties": {
                     "error": {
                       "type": "string",
-                      "examples": [
-                        "Claim ID is required",
-                        "Invalid action. Use \"release\" to release a claimed spot.",
-                        "Only confirmed claims can be released",
-                        "Cannot release claim - availability window has expired"
-                      ]
+                      "example": "Only confirmed claims can be released"
                     }
                   }
                 }

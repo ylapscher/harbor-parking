@@ -12,7 +12,7 @@ This guide covers deploying Harbor Parking to production environments with compr
 - **Enhanced User Experience**: Improved loading states, error handling, and responsive design
 
 ### ✅ API Documentation (Mintlify)
-- **Complete Configuration**: `mint.json` with proper navigation and branding
+- **Complete Configuration**: `docs.json` with proper navigation and branding
 - **OpenAPI Integration**: Both JSON and YAML specifications with interactive playground
 - **Comprehensive Pages**: Introduction, quickstart, authentication, concepts, guides, and examples
 - **TypeScript Types**: Generated from OpenAPI spec for type-safe development
@@ -20,7 +20,7 @@ This guide covers deploying Harbor Parking to production environments with compr
 
 ### ✅ Documentation Structure
 ```
-├── mint.json                 # Mintlify configuration
+├── docs.json                 # Mintlify configuration
 ├── introduction.mdx          # Landing page with overview
 ├── quickstart.mdx           # 5-minute setup guide
 ├── authentication.mdx       # JWT auth documentation
@@ -61,7 +61,7 @@ This guide covers deploying Harbor Parking to production environments with compr
 2. **Configure Mintlify**:
    - Sign up at [mintlify.com](https://mintlify.com)
    - Connect your GitHub repository
-   - Select the repository containing `mint.json`
+   - Select the repository containing `docs.json`
    - Mintlify will automatically detect and deploy your docs
 
 3. **Set Environment Variables** (if needed):
@@ -165,7 +165,7 @@ SUPABASE_SERVICE_ROLE_KEY=your_production_service_key
 3. **Navigation Updates**:
    ```bash
    # Modify navigation structure
-   vim mint.json
+   vim docs.json
    
    # Add new pages to navigation array
    git push origin main

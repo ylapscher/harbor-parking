@@ -1,0 +1,11 @@
+# Next.js app source: not part of the docs site
+app/
+components/
+hooks/
+lib/
+types/
+utils/
+middleware.ts
+public/images/
+node_modules/
+.next/
