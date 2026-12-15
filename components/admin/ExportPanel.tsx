@@ -214,7 +214,7 @@ export function ExportPanel({ users, spots, activities }: ExportPanelProps) {
           <select
             value={exportFormat}
             onChange={(e) => setExportFormat(e.target.value as 'csv' | 'json')}
-            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50"
+            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50"
           >
             <option value="csv">CSV</option>
             <option value="json">JSON</option>
@@ -225,7 +225,7 @@ export function ExportPanel({ users, spots, activities }: ExportPanelProps) {
           <button
             onClick={() => handleExport('users')}
             disabled={loading === 'users'}
-            className="bg-lime hover:bg-lime-strong disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
+            className="bg-accent hover:bg-accent-strong disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
           >
             <h4 className="font-medium mb-1">Export Users</h4>
             <p className="text-sm text-sky-900">{users.length} users</p>
@@ -235,11 +235,11 @@ export function ExportPanel({ users, spots, activities }: ExportPanelProps) {
           <button
             onClick={() => handleExport('spots')}
             disabled={loading === 'spots'}
-            className="bg-lime hover:bg-lime-strong disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
+            className="bg-accent hover:bg-accent-strong disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
           >
             <h4 className="font-medium mb-1">Export Spots</h4>
-            <p className="text-sm text-moss">{spots.length} spots</p>
-            {loading === 'spots' && <p className="text-xs text-moss mt-1">Exporting...</p>}
+            <p className="text-sm text-accent-ink">{spots.length} spots</p>
+            {loading === 'spots' && <p className="text-xs text-accent-ink mt-1">Exporting...</p>}
           </button>
 
           <button
@@ -313,7 +313,7 @@ export function ExportPanel({ users, spots, activities }: ExportPanelProps) {
                     <span className="text-ink font-medium">{user.full_name}</span>
                     <span className="text-ink/55 text-sm ml-2">({user.apartment_number})</span>
                   </div>
-                  <span className="text-moss font-medium">{user.claims_count || 0} claims</span>
+                  <span className="text-accent-ink font-medium">{user.claims_count || 0} claims</span>
                 </div>
               ))}
             </div>

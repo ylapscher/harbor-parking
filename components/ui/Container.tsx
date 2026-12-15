@@ -9,11 +9,11 @@ export function Eyebrow({ className, children, dark }: { className?: string; chi
     <p
       className={cn(
         'inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em]',
-        dark ? 'text-lime' : 'text-moss',
+        dark ? 'text-accent' : 'text-accent-ink',
         className
       )}
     >
-      <span className={cn('h-1.5 w-1.5 rounded-full', dark ? 'bg-lime' : 'bg-moss')} aria-hidden />
+      <span className={cn('h-1.5 w-1.5 rounded-full', dark ? 'bg-accent' : 'bg-accent-ink')} aria-hidden />
       {children}
     </p>
   )

@@ -3,11 +3,11 @@ import { forwardRef } from 'react'
 import { cn } from '@/utils/cn'
 
 export const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-paper disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]',
   {
     variants: {
       variant: {
-        primary: 'bg-lime text-ink hover:bg-lime-strong shadow-[0_1px_0_rgb(0_0_0/0.08)]',
+        primary: 'bg-accent text-ink hover:bg-accent-strong shadow-[0_1px_0_rgb(0_0_0/0.08)]',
         ink: 'bg-ink text-paper hover:bg-ink-3',
         outline: 'border border-ink/15 bg-white/60 text-ink hover:border-ink/30 hover:bg-white',
         ghost: 'text-ink/70 hover:text-ink hover:bg-ink/5',

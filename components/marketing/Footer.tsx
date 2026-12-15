@@ -52,7 +52,7 @@ export function Footer() {
                       href={l.href}
                       target={l.external ? '_blank' : undefined}
                       rel={l.external ? 'noopener noreferrer' : undefined}
-                      className="text-white/55 transition hover:text-lime"
+                      className="text-white/55 transition hover:text-accent"
                     >
                       {l.label}
                     </Link>

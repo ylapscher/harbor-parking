@@ -75,7 +75,7 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
             <h2 className="text-xl font-bold text-ink">Activity Monitor</h2>
             <button
               onClick={onRefresh}
-              className="bg-lime hover:bg-lime-strong text-ink font-semibold px-3 py-1 rounded text-sm font-medium transition-colors"
+              className="bg-accent hover:bg-accent-strong text-ink font-semibold px-3 py-1 rounded text-sm font-medium transition-colors"
             >
               Refresh
             </button>
@@ -93,14 +93,14 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
               placeholder="Search activities by description or user..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+              className="w-full px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             />
           </div>
           
           <select
             value={typeFilter}
             onChange={(e) => setTypeFilter(e.target.value as 'all' | 'claim' | 'availability')}
-            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40"
+            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40"
           >
             <option value="all">All Types</option>
             <option value="claim">Claims</option>
@@ -110,7 +110,7 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | 'active' | 'pending' | 'confirmed' | 'cancelled')}
-            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40"
+            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>
@@ -191,7 +191,7 @@ export function ActivityMonitor({ activities, onRefresh }: ActivityMonitorProps)
                       onClick={() => setCurrentPage(page)}
                       className={`px-3 py-1 rounded text-sm transition-colors ${
                         currentPage === page
-                          ? 'bg-lime text-ink'
+                          ? 'bg-accent text-ink'
                           : 'bg-white ring-1 ring-ink/15 hover:bg-stone text-ink/70'
                       }`}
                     >

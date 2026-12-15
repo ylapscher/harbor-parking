@@ -50,7 +50,7 @@ export function Features() {
         <div className="mt-14 grid gap-px overflow-hidden rounded-3xl bg-ink/8 ring-1 ring-ink/8 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f) => (
             <div key={f.title} className="group relative bg-paper p-7 transition hover:bg-white sm:p-8">
-              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-ink text-lime transition group-hover:bg-lime group-hover:text-ink">
+              <span className="grid h-11 w-11 place-items-center rounded-2xl bg-ink text-accent transition group-hover:bg-accent group-hover:text-ink">
                 <f.icon className="h-5 w-5" />
               </span>
               <h3 className="mt-6 text-lg font-semibold tracking-tight text-ink">{f.title}</h3>

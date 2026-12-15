@@ -61,7 +61,7 @@ export function DemoAdmin({
           <div key={k.label} className={k.accent ? 'rounded-2xl bg-ink p-5 text-white' : 'rounded-2xl bg-white p-5 ring-1 ring-ink/8'}>
             <div className="flex items-center justify-between">
               <p className={k.accent ? 'text-sm text-white/60' : 'text-sm text-ink/55'}>{k.label}</p>
-              <span className={k.accent ? 'grid h-8 w-8 place-items-center rounded-full bg-lime text-ink' : 'grid h-8 w-8 place-items-center rounded-full bg-stone text-ink/70'}>
+              <span className={k.accent ? 'grid h-8 w-8 place-items-center rounded-full bg-accent text-ink' : 'grid h-8 w-8 place-items-center rounded-full bg-stone text-ink/70'}>
                 <k.icon className="h-4 w-4" />
               </span>
             </div>
@@ -103,7 +103,7 @@ export function DemoAdmin({
             {unverifiedSpots.length === 0 && <li className="py-6 text-center text-sm text-ink/50">No spots awaiting verification</li>}
             {unverifiedSpots.map((s) => (
               <li key={s.id} className="flex items-center gap-3 py-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl bg-ink font-mono text-xs font-semibold text-lime">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-ink font-mono text-xs font-semibold text-accent">
                   {s.spot_number}
                 </span>
                 <div className="min-w-0 flex-1">
@@ -131,7 +131,7 @@ export function DemoAdmin({
           <ul className="mt-5 space-y-4">
             {claims.slice(0, 7).map((c) => (
               <li key={c.id} className="flex gap-3 text-sm">
-                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-lime ring-4 ring-lime-soft" />
+                <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-accent ring-4 ring-accent-soft" />
                 <div className="min-w-0 flex-1">
                   <p className="text-ink">
                     <span className="font-medium">{c.profiles.full_name}</span>{' '}

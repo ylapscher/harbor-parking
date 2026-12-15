@@ -8,7 +8,7 @@ import garageHero from '@/public/images/garage-hero.jpg'
 export function Hero({ onGetStarted }: { onGetStarted: () => void }) {
   return (
     <section className="relative overflow-hidden bg-ink pb-20 pt-32 text-white sm:pb-28 sm:pt-40">
-      {/* Backdrop: faint parking-line grid + lime glow */}
+      {/* Backdrop: faint parking-line grid + accent glow */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.07]"
         style={{
@@ -19,13 +19,13 @@ export function Hero({ onGetStarted }: { onGetStarted: () => void }) {
         }}
         aria-hidden
       />
-      <div className="pointer-events-none absolute -left-40 top-20 h-[480px] w-[480px] rounded-full bg-lime/20 blur-[140px]" aria-hidden />
+      <div className="pointer-events-none absolute -left-40 top-20 h-[480px] w-[480px] rounded-full bg-accent/12 blur-[140px]" aria-hidden />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.1fr_1fr]">
         <div className="animate-fade-up">
           <Eyebrow dark>Resident parking, shared</Eyebrow>
           <h1 className="mt-6 text-5xl font-semibold leading-[0.98] tracking-[-0.045em] text-balance sm:text-6xl lg:text-7xl">
-            Every empty spot is a <span className="text-lime">neighbor&apos;s&nbsp;win.</span>
+            Every empty spot is a <span className="text-accent">neighbor&apos;s&nbsp;win.</span>
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-white/65 sm:text-xl">
             Harbor turns the parking spots residents aren&apos;t using into guest parking for the whole building. Share
@@ -43,7 +43,7 @@ export function Hero({ onGetStarted }: { onGetStarted: () => void }) {
           <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/55">
             {['Free for residents', 'Admin-verified neighbors', 'Works on any phone'].map((t) => (
               <li key={t} className="flex items-center gap-2">
-                <Check className="h-4 w-4 text-lime" /> {t}
+                <Check className="h-4 w-4 text-accent" /> {t}
               </li>
             ))}
           </ul>
@@ -66,15 +66,15 @@ export function Hero({ onGetStarted }: { onGetStarted: () => void }) {
           {/* Floating UI: open spot */}
           <div className="absolute -left-4 top-10 w-64 rounded-2xl bg-paper p-4 text-ink shadow-2xl shadow-black/40 animate-float sm:-left-10">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-lime-soft px-2 py-0.5 text-[11px] font-medium text-moss">
-                <span className="h-1.5 w-1.5 rounded-full bg-moss" /> Open now
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-medium text-accent-ink">
+                <span className="h-1.5 w-1.5 rounded-full bg-accent-ink" /> Open now
               </span>
               <span className="text-[11px] text-ink/45">until 6:00 PM</span>
             </div>
             <p className="mt-3 font-mono text-2xl font-semibold">B-14</p>
             <p className="text-xs text-ink/55">Priya · Apt 12B · near Elevator 2</p>
             <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-ink/10">
-              <div className="h-full w-2/5 rounded-full bg-lime" />
+              <div className="h-full w-2/5 rounded-full bg-accent" />
             </div>
             <div className="mt-3 rounded-full bg-ink py-2 text-center text-xs font-medium text-paper">Claim spot</div>
           </div>
@@ -84,7 +84,7 @@ export function Hero({ onGetStarted }: { onGetStarted: () => void }) {
             className="absolute -right-3 bottom-24 flex items-center gap-3 rounded-2xl bg-white/95 p-3 pr-4 text-ink shadow-2xl shadow-black/40 animate-float sm:-right-8"
             style={{ animationDelay: '-3s' }}
           >
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-lime">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-accent">
               <Check className="h-4 w-4" />
             </span>
             <div>
@@ -95,7 +95,7 @@ export function Hero({ onGetStarted }: { onGetStarted: () => void }) {
 
           {/* Bottom caption on photo */}
           <div className="absolute bottom-6 left-6 right-6 flex items-center gap-3 text-white">
-            <CircleParking className="h-5 w-5 text-lime" />
+            <CircleParking className="h-5 w-5 text-accent" />
             <p className="text-sm text-white/80">
               <span className="font-semibold text-white">6 spots</span> opened up on Level P1 this morning
             </p>

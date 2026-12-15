@@ -65,7 +65,7 @@ function Kpi({
     <div className={cn('rounded-2xl p-5', accent ? 'bg-ink text-white' : 'bg-white ring-1 ring-ink/8')}>
       <div className="flex items-center justify-between">
         <p className={cn('text-sm', accent ? 'text-white/60' : 'text-ink/55')}>{label}</p>
-        <span className={cn('grid h-8 w-8 place-items-center rounded-full', accent ? 'bg-lime text-ink' : 'bg-stone text-ink/70')}>
+        <span className={cn('grid h-8 w-8 place-items-center rounded-full', accent ? 'bg-accent text-ink' : 'bg-stone text-ink/70')}>
           <Icon className="h-4 w-4" />
         </span>
       </div>
@@ -194,9 +194,9 @@ export function DashboardView(props: DashboardViewProps) {
 
         {/* Active reservation highlight */}
         {activeClaims[0] && (
-          <div className="flex flex-col gap-4 overflow-hidden rounded-3xl bg-lime p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex flex-col gap-4 overflow-hidden rounded-3xl bg-accent p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
             <div className="flex items-center gap-4">
-              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-ink font-mono text-lg font-semibold text-lime">
+              <div className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-ink font-mono text-lg font-semibold text-accent">
                 {activeClaims[0].availabilities?.parking_spots.spot_number}
               </div>
               <div>
@@ -301,8 +301,8 @@ export function DashboardView(props: DashboardViewProps) {
                     </div>
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center py-8 text-center">
-                      <div className="grid h-12 w-12 place-items-center rounded-full bg-lime-soft">
-                        <span className="h-3 w-3 rounded-full bg-lime animate-pulse-ring" />
+                      <div className="grid h-12 w-12 place-items-center rounded-full bg-accent-soft">
+                        <span className="h-3 w-3 rounded-full bg-accent animate-pulse-ring" />
                       </div>
                       <p className="mt-4 font-medium text-ink">Tap a glowing spot</p>
                       <p className="mt-1 text-sm text-ink/55">Green tiles are open right now. Pick one to see the window and claim it.</p>

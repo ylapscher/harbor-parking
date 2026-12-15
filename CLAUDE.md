@@ -113,7 +113,7 @@ The application implements all core business requirements:
 - Path aliases configured: `@/*` maps to project root
 - ESLint extends Next.js core-web-vitals and TypeScript rules
 - Follow Next.js App Router patterns for all pages and components
-- Mobile-first responsive design. Light "ink on paper" theme with a lime accent, defined as Tailwind v4 `@theme` tokens in `app/globals.css` (`ink`, `paper`, `stone`, `mist`, `lime`, `lime-strong`, `lime-soft`, `moss`). Reserve lime for "available/go" states and primary actions, and use `moss` for green text on light backgrounds
+- Mobile-first responsive design. Light theme: harbor navy (`ink`) on warm sand (`paper`) with a signal-orange accent, defined as Tailwind v4 `@theme` tokens in `app/globals.css` (`ink`, `ink-2`, `ink-3`, `paper`, `stone`, `mist`, `accent`, `accent-strong`, `accent-soft`, `accent-ink`). Reserve `accent` for "available/go" states and primary actions; use `accent-ink` for orange text on light backgrounds; text on `accent` fills is `text-ink`
 - Prefer the `components/ui` primitives over ad-hoc class strings
 - Real-time updates and optimistic UI patterns
 - Error handling with user-friendly feedback

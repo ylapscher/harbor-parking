@@ -209,7 +209,7 @@ export function AdminDashboard() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center space-x-2 px-6 py-4 text-sm font-medium whitespace-nowrap transition-colors ${
                 activeTab === tab.id
-                  ? 'text-moss border-b-2 border-moss'
+                  ? 'text-accent-ink border-b-2 border-accent-ink'
                   : 'text-ink/70 hover:text-ink'
               }`}
             >
@@ -227,7 +227,7 @@ export function AdminDashboard() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white rounded-lg p-6 border border-ink/8">
               <h3 className="text-lg font-semibold text-ink mb-2">Total Users</h3>
-              <p className="text-3xl font-bold text-moss">{stats.totalUsers}</p>
+              <p className="text-3xl font-bold text-accent-ink">{stats.totalUsers}</p>
               <p className="text-sm text-ink/55">Registered residents</p>
             </div>
 
@@ -239,7 +239,7 @@ export function AdminDashboard() {
 
             <div className="bg-white rounded-lg p-6 border border-ink/8">
               <h3 className="text-lg font-semibold text-ink mb-2">Parking Spots</h3>
-              <p className="text-3xl font-bold text-moss">{stats.totalSpots}</p>
+              <p className="text-3xl font-bold text-accent-ink">{stats.totalSpots}</p>
               <p className="text-sm text-ink/55">
                 {stats.unverifiedSpots} unverified
               </p>
@@ -260,7 +260,7 @@ export function AdminDashboard() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <button
                 onClick={() => setActiveTab('users')}
-                className="bg-lime hover:bg-lime-strong text-ink font-semibold p-4 rounded-lg text-left transition-colors"
+                className="bg-accent hover:bg-accent-strong text-ink font-semibold p-4 rounded-lg text-left transition-colors"
               >
                 <h4 className="font-medium">Review Pending Users</h4>
                 <p className="text-sm text-sky-900">{stats.pendingApprovals} users waiting</p>
@@ -268,10 +268,10 @@ export function AdminDashboard() {
 
               <button
                 onClick={() => setActiveTab('spots')}
-                className="bg-lime hover:bg-lime-strong text-ink font-semibold p-4 rounded-lg text-left transition-colors"
+                className="bg-accent hover:bg-accent-strong text-ink font-semibold p-4 rounded-lg text-left transition-colors"
               >
                 <h4 className="font-medium">Verify Parking Spots</h4>
-                <p className="text-sm text-moss">{stats.unverifiedSpots} spots to verify</p>
+                <p className="text-sm text-accent-ink">{stats.unverifiedSpots} spots to verify</p>
               </button>
 
               <button
@@ -290,7 +290,7 @@ export function AdminDashboard() {
               <h3 className="text-xl font-bold text-ink">Recent Activity</h3>
               <button
                 onClick={() => setActiveTab('activity')}
-                className="text-moss hover:text-sky-800 text-sm font-medium"
+                className="text-accent-ink hover:text-sky-800 text-sm font-medium"
               >
                 View All →
               </button>

@@ -75,7 +75,7 @@ export function DemoApp({ initialRole = 'resident' }: { initialRole?: 'resident'
       <div className="bg-ink text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-5 py-2.5 text-sm sm:px-8">
           <p className="flex items-center gap-2 text-white/75">
-            <Sparkles className="h-4 w-4 text-lime" />
+            <Sparkles className="h-4 w-4 text-accent" />
             <span>
               <span className="font-medium text-white">Interactive demo</span>: {DEMO_BUILDING.name}, seeded data, nothing is saved.
             </span>
@@ -90,7 +90,7 @@ export function DemoApp({ initialRole = 'resident' }: { initialRole?: 'resident'
                   onClick={() => setRole(r)}
                   className={cn(
                     'rounded-full px-3 py-1 text-xs font-medium capitalize transition',
-                    role === r ? 'bg-lime text-ink' : 'text-white/70 hover:text-white'
+                    role === r ? 'bg-accent text-ink' : 'text-white/70 hover:text-white'
                   )}
                 >
                   {r === 'admin' ? 'Building admin' : 'Resident'}

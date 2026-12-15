@@ -126,7 +126,7 @@ export function LoginForm() {
             // value={email}
             // onChange={(e) => setEmail(e.target.value)}
             required
-            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your email"
           />
         </div>
@@ -142,7 +142,7 @@ export function LoginForm() {
             // value={password}
             // onChange={(e) => setPassword(e.target.value)}
             required
-            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your password"
           />
         </div>
@@ -150,7 +150,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-lime text-ink h-11 px-4 rounded-full hover:bg-lime-strong font-semibold transition focus:outline-none focus:ring-2 focus:ring-lime/50 focus:ring-offset-2 focus:ring-offset-paper disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+          className="w-full bg-accent text-ink h-11 px-4 rounded-full hover:bg-accent-strong font-semibold transition focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-paper disabled:opacity-50 disabled:cursor-not-allowed font-medium"
         >
           {loading ? 'Signing in...' : 'Sign In'}
         </button>

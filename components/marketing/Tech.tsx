@@ -35,7 +35,7 @@ export function Tech() {
           <div className="overflow-hidden rounded-3xl bg-ink text-white ring-1 ring-ink">
             <div className="flex items-center justify-between border-b border-white/10 px-5 py-3">
               <div className="flex items-center gap-2 text-sm text-white/60">
-                <Database className="h-4 w-4 text-lime" />
+                <Database className="h-4 w-4 text-accent" />
                 supabase/migrations/…_claims_open_indexes.sql
               </div>
               <div className="flex gap-1.5" aria-hidden>
@@ -48,25 +48,25 @@ export function Tech() {
               <code>
                 <span className="text-white/40">-- At most ONE open claim per availability window.{'\n'}</span>
                 <span className="text-white/40">-- Concurrent requests lose at the database, not the UI.{'\n'}</span>
-                <span className="text-lime">CREATE UNIQUE INDEX</span> claims_uq_availability_open{'\n'}
-                <span className="text-lime">  ON</span> public.claims (availability_id){'\n'}
-                <span className="text-lime">  WHERE</span> status <span className="text-lime">IN</span> (
-                <span className="text-amber-200">&apos;pending&apos;</span>,{' '}
-                <span className="text-amber-200">&apos;confirmed&apos;</span>);{'\n\n'}
+                <span className="text-accent">CREATE UNIQUE INDEX</span> claims_uq_availability_open{'\n'}
+                <span className="text-accent">  ON</span> public.claims (availability_id){'\n'}
+                <span className="text-accent">  WHERE</span> status <span className="text-accent">IN</span> (
+                <span className="text-sky-200">&apos;pending&apos;</span>,{' '}
+                <span className="text-sky-200">&apos;confirmed&apos;</span>);{'\n\n'}
                 <span className="text-white/40">-- Released or expired claims don’t block re-claiming.</span>
               </code>
             </pre>
             <div className="border-t border-white/10 px-6 py-5 font-mono text-[13px] leading-relaxed">
               <p className="text-white/40">{'// app/api/claims/route.ts'}</p>
               <p>
-                <span className="text-lime">status</span>: error.code === <span className="text-amber-200">&apos;23505&apos;</span>{' '}
+                <span className="text-accent">status</span>: error.code === <span className="text-sky-200">&apos;23505&apos;</span>{' '}
                 <span className="text-white/40">{'// unique_violation'}</span>
               </p>
               <p className="pl-4">
-                ? <span className="text-amber-200">409</span> <span className="text-white/40">{'// Conflict: "already claimed"'}</span>
+                ? <span className="text-sky-200">409</span> <span className="text-white/40">{'// Conflict: "already claimed"'}</span>
               </p>
               <div className="mt-4 flex flex-wrap gap-2 font-sans text-xs">
-                <span className="rounded-full bg-lime px-2.5 py-1 font-semibold text-ink">POST /api/claims → 201</span>
+                <span className="rounded-full bg-accent px-2.5 py-1 font-semibold text-ink">POST /api/claims → 201</span>
                 <span className="rounded-full bg-white/10 px-2.5 py-1 text-white/70">POST /api/claims → 409</span>
               </div>
             </div>
@@ -75,7 +75,7 @@ export function Tech() {
           <div className="grid gap-4">
             {pillars.map((p) => (
               <div key={p.title} className="flex gap-4 rounded-3xl bg-white p-6 ring-1 ring-ink/8">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-lime-soft text-moss">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-ink">
                   <p.icon className="h-5 w-5" />
                 </span>
                 <div>

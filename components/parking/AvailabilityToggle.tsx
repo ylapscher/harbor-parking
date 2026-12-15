@@ -213,7 +213,7 @@ export function AvailabilityToggle({
               onChange={handleInputChange}
               className="peer sr-only"
             />
-            <span className="h-6 w-11 rounded-full bg-ink/15 transition peer-checked:bg-lime peer-focus-visible:ring-4 peer-focus-visible:ring-lime/40" />
+            <span className="h-6 w-11 rounded-full bg-ink/15 transition peer-checked:bg-accent peer-focus-visible:ring-4 peer-focus-visible:ring-accent/40" />
             <span className="absolute left-0.5 top-0.5 h-5 w-5 rounded-full bg-white shadow transition peer-checked:translate-x-5" />
           </span>
         </label>

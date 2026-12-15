@@ -135,7 +135,7 @@ export default function ResetPassword() {
             <p className="text-ink/55 mb-6">{error}</p>
             <button
               onClick={handleRequestNewReset}
-              className="w-full bg-lime hover:bg-lime-strong text-ink font-semibold px-4 py-2 rounded-xl font-medium transition-colors"
+              className="w-full bg-accent hover:bg-accent-strong text-ink font-semibold px-4 py-2 rounded-xl font-medium transition-colors"
             >
               Request New Reset Link
             </button>
@@ -161,7 +161,7 @@ export default function ResetPassword() {
           )}
 
           {success && (
-            <div className="bg-lime-soft border border-moss/20 text-moss px-4 py-3 rounded">
+            <div className="bg-accent-soft border border-accent-ink/20 text-accent-ink px-4 py-3 rounded">
               {success}
             </div>
           )}
@@ -177,7 +177,7 @@ export default function ResetPassword() {
               onChange={(e) => setNewPassword(e.target.value)}
               required
               minLength={6}
-              className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+              className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
               placeholder="Enter your new password"
             />
           </div>
@@ -193,7 +193,7 @@ export default function ResetPassword() {
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
               minLength={6}
-              className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+              className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
               placeholder="Confirm your new password"
             />
           </div>
@@ -209,7 +209,7 @@ export default function ResetPassword() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-lime hover:bg-lime-strong disabled:opacity-50 disabled:cursor-not-allowed text-ink px-4 py-2 rounded-xl font-medium transition-colors"
+            className="w-full bg-accent hover:bg-accent-strong disabled:opacity-50 disabled:cursor-not-allowed text-ink px-4 py-2 rounded-xl font-medium transition-colors"
           >
             {loading ? 'Updating Password...' : 'Update Password'}
           </button>
@@ -218,7 +218,7 @@ export default function ResetPassword() {
         <div className="mt-6 text-center">
           <button
             onClick={() => router.push('/dashboard')}
-            className="text-moss hover:text-sky-800 text-sm font-medium"
+            className="text-accent-ink hover:text-sky-800 text-sm font-medium"
           >
             Back to Dashboard
           </button>

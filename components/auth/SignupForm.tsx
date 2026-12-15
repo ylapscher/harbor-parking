@@ -71,7 +71,7 @@ export function SignupForm() {
         )}
         
         {success && (
-          <div className="bg-lime-soft border border-moss/20 text-moss px-4 py-3 rounded">
+          <div className="bg-accent-soft border border-accent-ink/20 text-accent-ink px-4 py-3 rounded">
             {success}
           </div>
         )}
@@ -87,7 +87,7 @@ export function SignupForm() {
             value={formData.fullName}
             onChange={handleInputChange}
             required
-            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your full name"
           />
         </div>
@@ -103,7 +103,7 @@ export function SignupForm() {
             value={formData.email}
             onChange={handleInputChange}
             required
-            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your email"
           />
         </div>
@@ -119,7 +119,7 @@ export function SignupForm() {
             value={formData.apartmentNumber}
             onChange={handleInputChange}
             required
-            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your apartment number"
           />
         </div>
@@ -134,7 +134,7 @@ export function SignupForm() {
             type="tel"
             value={formData.phoneNumber}
             onChange={handleInputChange}
-            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your phone number"
           />
         </div>
@@ -150,7 +150,7 @@ export function SignupForm() {
             value={formData.password}
             onChange={handleInputChange}
             required
-            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+            className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             placeholder="Enter your password"
           />
         </div>
@@ -158,7 +158,7 @@ export function SignupForm() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-lime text-ink h-11 px-4 rounded-full hover:bg-lime-strong font-semibold transition focus:outline-none focus:ring-2 focus:ring-lime/50 focus:ring-offset-2 focus:ring-offset-paper disabled:opacity-50 disabled:cursor-not-allowed font-medium"
+          className="w-full bg-accent text-ink h-11 px-4 rounded-full hover:bg-accent-strong font-semibold transition focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-paper disabled:opacity-50 disabled:cursor-not-allowed font-medium"
         >
           {loading ? 'Creating account...' : 'Sign Up'}
         </button>

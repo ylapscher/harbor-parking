@@ -121,8 +121,8 @@ export function ParkingSpotCard({
   return (
     <div
       className={cn(
-        'group flex flex-col rounded-2xl border border-ink/8 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/15 hover:shadow-[0_12px_30px_-12px_rgb(8_11_4/0.18)]',
-        highlighted && 'ring-2 ring-lime ring-offset-2 ring-offset-paper'
+        'group flex flex-col rounded-2xl border border-ink/8 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-ink/15 hover:shadow-[0_12px_30px_-12px_rgb(12_27_42/0.18)]',
+        highlighted && 'ring-2 ring-accent ring-offset-2 ring-offset-paper'
       )}
     >
       <div className="mb-4 flex items-start justify-between gap-3">
@@ -130,7 +130,7 @@ export function ParkingSpotCard({
           <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-ink/45">Spot</p>
           <h3 className="flex items-center gap-1.5 font-mono text-2xl font-semibold tracking-tight text-ink">
             {spotData.spot_number}
-            {ev && <Zap className="h-4 w-4 text-moss" aria-label="EV charger" />}
+            {ev && <Zap className="h-4 w-4 text-accent-ink" aria-label="EV charger" />}
           </h3>
         </div>
         {status}
@@ -164,7 +164,7 @@ export function ParkingSpotCard({
           </div>
           <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-ink/8">
             <div
-              className={cn('h-full rounded-full', live ? 'bg-lime' : 'bg-ink/20')}
+              className={cn('h-full rounded-full', live ? 'bg-accent' : 'bg-ink/20')}
               style={{ width: `${Math.max(live ? 6 : 0, progress * 100)}%` }}
             />
           </div>

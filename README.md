@@ -10,12 +10,12 @@ Resident parking sharing for multifamily buildings. Share your spot while you're
 
 [**Live site**](https://parking.lapscher.com) · [**Interactive demo**](https://parking.lapscher.com/demo) · [**API reference**](https://lapscher.mintlify.app/api-reference/introduction)
 
-![Next.js](https://img.shields.io/badge/Next.js-15-080b04?logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-19-080b04?logo=react&logoColor=95f17b)
-![TypeScript](https://img.shields.io/badge/TypeScript-strict-080b04?logo=typescript&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-080b04?logo=supabase&logoColor=95f17b)
-![Tailwind](https://img.shields.io/badge/Tailwind_CSS-v4-080b04?logo=tailwindcss&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-95f17b)
+![Next.js](https://img.shields.io/badge/Next.js-15-0c1b2a?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-0c1b2a?logo=react&logoColor=ff7a3d)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-0c1b2a?logo=typescript&logoColor=white)
+![Supabase](https://img.shields.io/badge/Supabase-Postgres%20%2B%20RLS-0c1b2a?logo=supabase&logoColor=ff7a3d)
+![Tailwind](https://img.shields.io/badge/Tailwind_CSS-v4-0c1b2a?logo=tailwindcss&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-ff7a3d)
 
 <img src="docs/screenshots/landing.jpg" alt="Harbor Parking landing page" width="100%" />
 
@@ -135,7 +135,7 @@ erDiagram
 - **Server-side session handling.** `middleware.ts` refreshes Supabase auth cookies on each request, and sign-in runs as a Server Action.
 - **Container/view split.** `components/dashboard/Dashboard.tsx` owns the data fetching and `DashboardView.tsx` is pure UI. The same view powers the live app and the `/demo` route, which swaps in in-memory handlers.
 - **Runs without a backend.** When Supabase env vars are absent, the marketing site and demo still build and render (`lib/supabase/config.ts`), which keeps preview deploys and fresh clones working.
-- **Design system.** Tailwind v4 `@theme` tokens (ink, paper and a lime "available" signal) with `cva`-based primitives in `components/ui/`.
+- **Design system.** Tailwind v4 `@theme` tokens (harbor navy, warm sand and a signal-orange "available" accent) with `cva`-based primitives in `components/ui/`.
 - **Documented API.** [`openapi.yaml`](openapi.yaml) is the source for the [Mintlify docs](https://lapscher.mintlify.app/api-reference/introduction), deployed by GitHub Actions.
 
 ## Tech stack

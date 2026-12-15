@@ -146,7 +146,7 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
               <button
                 onClick={() => handleBulkAction('verify')}
                 disabled={loading === 'bulk'}
-                className="bg-lime hover:bg-lime-strong disabled:opacity-50 text-ink px-3 py-1 rounded text-sm font-medium transition-colors"
+                className="bg-accent hover:bg-accent-strong disabled:opacity-50 text-ink px-3 py-1 rounded text-sm font-medium transition-colors"
               >
                 Bulk Verify
               </button>
@@ -175,14 +175,14 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
               placeholder="Search spots by number, owner, apartment, or elevator..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+              className="w-full px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
             />
           </div>
           
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as 'all' | 'verified' | 'pending')}
-            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40"
+            className="px-4 py-2 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40"
           >
             <option value="all">All Spots</option>
             <option value="verified">Verified</option>
@@ -202,7 +202,7 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
                     type="checkbox"
                     checked={selectedSpots.length === currentSpots.length && currentSpots.length > 0}
                     onChange={toggleAllSpots}
-                    className="rounded border-ink/15 bg-mist text-moss focus:ring-lime/50"
+                    className="rounded border-ink/15 bg-mist text-accent-ink focus:ring-accent/50"
                   />
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-ink/70 uppercase tracking-wider">
@@ -236,7 +236,7 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
                       type="checkbox"
                       checked={selectedSpots.includes(spot.id)}
                       onChange={() => toggleSpotSelection(spot.id)}
-                      className="rounded border-ink/15 bg-mist text-moss focus:ring-lime/50"
+                      className="rounded border-ink/15 bg-mist text-accent-ink focus:ring-accent/50"
                     />
                   </td>
                   <td className="px-6 py-4">
@@ -273,7 +273,7 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
                         <button
                           onClick={() => handleSpotAction(spot.id, 'verify')}
                           disabled={loading === spot.id}
-                          className="bg-lime hover:bg-lime-strong disabled:opacity-50 text-ink px-2 py-1 rounded text-xs font-medium transition-colors"
+                          className="bg-accent hover:bg-accent-strong disabled:opacity-50 text-ink px-2 py-1 rounded text-xs font-medium transition-colors"
                         >
                           {loading === spot.id ? '...' : 'Approve'}
                         </button>
@@ -329,7 +329,7 @@ export function SpotVerificationTable({ spots, onRefresh }: SpotVerificationTabl
                       onClick={() => setCurrentPage(page)}
                       className={`px-3 py-1 rounded text-sm transition-colors ${
                         currentPage === page
-                          ? 'bg-lime text-ink'
+                          ? 'bg-accent text-ink'
                           : 'bg-white ring-1 ring-ink/15 hover:bg-stone text-ink/70'
                       }`}
                     >

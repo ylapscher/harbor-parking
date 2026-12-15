@@ -154,7 +154,7 @@ try {
         {message && (
           <div className={`mb-6 p-4 rounded-lg border ${
             message.type === 'success'
-              ? 'bg-lime-soft border-moss/20 text-moss'
+              ? 'bg-accent-soft border-accent-ink/20 text-accent-ink'
               : 'bg-red-50 border-red-200 text-red-800'
           }`}>
             {message.text}
@@ -178,7 +178,7 @@ try {
                     onChange={(e) => handleSettingChange('autoApproveUsers', e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-lime/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-lime"></div>
+                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
                 </label>
               </div>
 
@@ -193,7 +193,7 @@ try {
                   max="10"
                   value={settings.maxSpotsPerUser}
                   onChange={(e) => handleSettingChange('maxSpotsPerUser', parseInt(e.target.value))}
-                  className="w-20 px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50"
+                  className="w-20 px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50"
                 />
               </div>
 
@@ -208,7 +208,7 @@ try {
                   max="20"
                   value={settings.maxClaimsPerUser}
                   onChange={(e) => handleSettingChange('maxClaimsPerUser', parseInt(e.target.value))}
-                  className="w-20 px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50"
+                  className="w-20 px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50"
                 />
               </div>
             </div>
@@ -230,7 +230,7 @@ try {
                     onChange={(e) => handleSettingChange('requireSpotVerification', e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-lime/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-lime"></div>
+                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
                 </label>
               </div>
 
@@ -246,7 +246,7 @@ try {
                     onChange={(e) => handleSettingChange('allowGuestClaims', e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-lime/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-lime"></div>
+                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
                 </label>
               </div>
             </div>
@@ -268,7 +268,7 @@ try {
                     onChange={(e) => handleSettingChange('notificationEmails', e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-lime/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-lime"></div>
+                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
                 </label>
               </div>
 
@@ -284,7 +284,7 @@ try {
                     onChange={(e) => handleSettingChange('maintenanceMode', e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-lime/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-lime"></div>
+                  <div className="w-11 h-6 bg-stone peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-accent/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-accent"></div>
                 </label>
               </div>
             </div>
@@ -295,7 +295,7 @@ try {
             <button
               onClick={handleSaveSettings}
               disabled={loading}
-              className="bg-lime hover:bg-lime-strong disabled:opacity-50 text-ink px-6 py-2 rounded-xl font-medium transition-colors"
+              className="bg-accent hover:bg-accent-strong disabled:opacity-50 text-ink px-6 py-2 rounded-xl font-medium transition-colors"
             >
               {loading ? 'Saving...' : 'Save Settings'}
             </button>
@@ -310,10 +310,10 @@ try {
           <button
             onClick={() => handleBulkUserAction('approve_all')}
             disabled={loading}
-            className="bg-lime hover:bg-lime-strong disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
+            className="bg-accent hover:bg-accent-strong disabled:opacity-50 text-ink p-4 rounded-lg text-left transition-colors"
           >
             <h4 className="font-medium mb-1">Approve All Pending Users</h4>
-            <p className="text-sm text-moss">Approve all users waiting for admin review</p>
+            <p className="text-sm text-accent-ink">Approve all users waiting for admin review</p>
           </button>
 
           <button

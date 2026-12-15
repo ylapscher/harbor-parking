@@ -18,7 +18,7 @@ export function FinalCta({ onGetStarted }: { onGetStarted: () => void }) {
         />
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-ink/10" />
         <div className="relative px-7 py-20 sm:px-14 sm:py-28">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-lime">Is your building ready?</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">Is your building ready?</p>
           <h2 className="mt-5 max-w-2xl text-4xl font-semibold tracking-[-0.03em] text-white text-balance sm:text-6xl">
             Turn idle spots into guest parking this week.
           </h2>

@@ -46,24 +46,24 @@ function SpotTile({
         'group relative flex aspect-[5/8] min-w-0 flex-col items-center justify-between rounded-md border p-1 text-[10px] font-medium transition-all duration-200 sm:p-1.5 sm:text-[11px]',
         flip ? 'flex-col-reverse' : '',
         interactive && 'cursor-pointer hover:-translate-y-0.5',
-        spot.status === 'available' && 'border-lime/70 bg-lime/15 text-lime hover:bg-lime/25',
-        spot.status === 'reserved' && 'border-lime bg-lime text-ink',
+        spot.status === 'available' && 'border-accent/70 bg-accent/15 text-accent hover:bg-accent/25',
+        spot.status === 'reserved' && 'border-accent bg-accent text-ink',
         spot.status === 'yours' && 'border-dashed border-white/50 bg-white/5 text-white',
         spot.status === 'claimed' && 'border-white/20 bg-white/[0.08] text-white/60',
         spot.status === 'occupied' && 'border-white/10 bg-white/[0.04] text-white/30',
-        selected && 'ring-2 ring-lime ring-offset-2 ring-offset-ink'
+        selected && 'ring-2 ring-accent ring-offset-2 ring-offset-ink'
       )}
     >
       <span className="font-mono tracking-tight">{spot.label}</span>
       {spot.status === 'available' ? (
-        <span className="h-2 w-2 rounded-full bg-lime animate-pulse-ring" aria-hidden />
+        <span className="h-2 w-2 rounded-full bg-accent animate-pulse-ring" aria-hidden />
       ) : spot.status === 'yours' ? (
         <span className="text-[9px] uppercase tracking-wider text-white/60">You</span>
       ) : (
         <Car className={cn('h-4 w-4 sm:h-5 sm:w-5', flip ? 'rotate-180' : '')} aria-hidden />
       )}
       {spot.ev && (
-        <Zap className="absolute right-0.5 top-0.5 h-2.5 w-2.5 text-lime/80" aria-hidden />
+        <Zap className="absolute right-0.5 top-0.5 h-2.5 w-2.5 text-accent/80" aria-hidden />
       )}
     </button>
   )
@@ -96,7 +96,7 @@ export function GarageMap({
         <div className="flex items-center gap-3">
           <span className="rounded-md bg-white/10 px-2 py-1 font-mono text-xs text-white/80">{title}</span>
           <span className="text-sm text-white/60">
-            <span className="font-semibold text-lime">{available}</span> available
+            <span className="font-semibold text-accent">{available}</span> available
           </span>
         </div>
         {!compact && (
@@ -106,8 +106,8 @@ export function GarageMap({
                 <span
                   className={cn(
                     'h-2.5 w-2.5 rounded-sm border',
-                    l.status === 'available' && 'border-lime bg-lime/30',
-                    l.status === 'reserved' && 'border-lime bg-lime',
+                    l.status === 'available' && 'border-accent bg-accent/30',
+                    l.status === 'reserved' && 'border-accent bg-accent',
                     l.status === 'yours' && 'border-dashed border-white/60',
                     (l.status === 'claimed' || l.status === 'occupied') && 'border-white/20 bg-white/10'
                   )}

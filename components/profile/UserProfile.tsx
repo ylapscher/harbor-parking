@@ -161,7 +161,7 @@ export function UserProfile() {
           )}
           
           {success && (
-            <div className="bg-lime-soft border border-moss/20 text-moss px-4 py-3 rounded">
+            <div className="bg-accent-soft border border-accent-ink/20 text-accent-ink px-4 py-3 rounded">
               {success}
             </div>
           )}
@@ -178,7 +178,7 @@ export function UserProfile() {
                 value={formData.fullName}
                 onChange={handleInputChange}
                 required
-                className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40"
+                className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40"
               />
             </div>
 
@@ -210,7 +210,7 @@ export function UserProfile() {
                 type="tel"
                 value={formData.phoneNumber}
                 onChange={handleInputChange}
-                className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-lime/50 focus:border-ink/40 placeholder:text-ink/35"
+                className="w-full px-3.5 py-2.5 bg-white border border-ink/12 text-ink rounded-xl focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-ink/40 placeholder:text-ink/35"
                 placeholder="Enter your phone number"
               />
             </div>
@@ -220,7 +220,7 @@ export function UserProfile() {
             <button
               type="submit"
               disabled={loading}
-              className="flex-1 bg-lime hover:bg-lime-strong disabled:opacity-50 disabled:cursor-not-allowed text-ink px-4 py-2 rounded-xl font-medium transition-colors"
+              className="flex-1 bg-accent hover:bg-accent-strong disabled:opacity-50 disabled:cursor-not-allowed text-ink px-4 py-2 rounded-xl font-medium transition-colors"
             >
               {loading ? 'Updating...' : 'Update Profile'}
             </button>

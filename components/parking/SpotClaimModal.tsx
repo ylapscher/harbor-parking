@@ -130,7 +130,7 @@ export function SpotClaimModal({ availability, onClaim, onClose, claimHandler }:
       </div>
 
       <p className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-ink/50">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-moss" />
+        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink" />
         Claims are enforced by a database constraint, so two neighbors can never hold the same window.
       </p>
 

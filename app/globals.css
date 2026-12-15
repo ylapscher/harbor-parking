@@ -2,21 +2,21 @@
 
 /*
  * Harbor Parking design tokens
- * Ink-on-paper base with a lime signal accent. Lime is reserved for
- * "available / go" states and primary actions; moss is its readable
- * text-weight counterpart on light backgrounds.
+ * Harbor navy on warm sand, with a signal-orange accent. Accent is
+ * reserved for "available / go" states and primary actions; accent-ink
+ * is its readable text-weight counterpart on light backgrounds.
  */
 @theme inline {
-  --color-ink: #080b04;
-  --color-ink-2: #14180f;
-  --color-ink-3: #1f2419;
-  --color-paper: #f0f3ea;
-  --color-stone: #e4e7de;
-  --color-mist: #f7f8f4;
-  --color-lime: #95f17b;
-  --color-lime-strong: #7fe063;
-  --color-lime-soft: #e3f9da;
-  --color-moss: #2f6b1f;
+  --color-ink: #0c1b2a;
+  --color-ink-2: #13263a;
+  --color-ink-3: #1c3349;
+  --color-paper: #f6f1e7;
+  --color-stone: #ebe4d6;
+  --color-mist: #fbf8f2;
+  --color-accent: #ff7a3d;
+  --color-accent-strong: #f2642a;
+  --color-accent-soft: #ffe6d9;
+  --color-accent-ink: #b8461a;
 
   --color-background: var(--color-paper);
   --color-foreground: var(--color-ink);
@@ -37,8 +37,8 @@
     to { opacity: 1; transform: translateY(0); }
   }
   @keyframes pulse-ring {
-    0% { box-shadow: 0 0 0 0 rgb(149 241 123 / 0.6); }
-    100% { box-shadow: 0 0 0 10px rgb(149 241 123 / 0); }
+    0% { box-shadow: 0 0 0 0 rgb(255 122 61 / 0.55); }
+    100% { box-shadow: 0 0 0 10px rgb(255 122 61 / 0); }
   }
 }
 
@@ -54,7 +54,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-lime);
+  background: var(--color-accent);
   color: var(--color-ink);
 }
 

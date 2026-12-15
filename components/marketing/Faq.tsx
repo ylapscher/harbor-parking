@@ -41,7 +41,7 @@ export function Faq() {
             <details key={q} className="group py-5 [&_summary::-webkit-details-marker]:hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-medium text-ink">
                 {q}
-                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-stone transition group-open:rotate-45 group-open:bg-lime">
+                <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-stone transition group-open:rotate-45 group-open:bg-accent">
                   <Plus className="h-4 w-4" />
                 </span>
               </summary>

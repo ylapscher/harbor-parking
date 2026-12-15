@@ -6,7 +6,7 @@ const badgeVariants = cva(
   {
     variants: {
       tone: {
-        available: 'bg-lime-soft text-moss ring-moss/15',
+        available: 'bg-accent-soft text-accent-ink ring-accent-ink/15',
         claimed: 'bg-ink text-paper ring-ink',
         pending: 'bg-amber-50 text-amber-800 ring-amber-600/20',
         neutral: 'bg-stone text-ink/70 ring-ink/10',

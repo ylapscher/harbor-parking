@@ -36,7 +36,7 @@ export function MapShowcase() {
 
   return (
     <section className="relative overflow-hidden bg-ink py-24 text-white sm:py-32">
-      <div className="pointer-events-none absolute right-0 top-0 h-[520px] w-[520px] rounded-full bg-lime/10 blur-[160px]" aria-hidden />
+      <div className="pointer-events-none absolute right-0 top-0 h-[520px] w-[520px] rounded-full bg-accent/[0.07] blur-[160px]" aria-hidden />
       <div className="relative mx-auto grid max-w-7xl gap-14 px-5 sm:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
         <div>
           <SectionHeading
@@ -58,7 +58,7 @@ export function MapShowcase() {
                     Claim {current.label}
                   </button>
                 ) : current.status === 'reserved' ? (
-                  <p className="mt-5 flex items-center gap-2 text-sm font-medium text-lime">
+                  <p className="mt-5 flex items-center gap-2 text-sm font-medium text-accent">
                     <Check className="h-4 w-4" /> It’s yours for the window.
                   </p>
                 ) : null}
@@ -67,7 +67,7 @@ export function MapShowcase() {
               <p className="text-sm text-white/60">Select a spot on the map.</p>
             )}
           </div>
-          <Link href="/demo" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-lime hover:underline">
+          <Link href="/demo" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent hover:underline">
             Open the full interactive demo <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

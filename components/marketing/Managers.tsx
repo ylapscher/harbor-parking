@@ -41,7 +41,7 @@ export function Managers() {
                   <p className="text-sm font-medium">{n}</p>
                   <p className="text-xs text-ink/50">Apt {apt}</p>
                 </div>
-                <span className="rounded-full bg-lime px-2.5 py-1 text-xs font-semibold">Approve</span>
+                <span className="rounded-full bg-accent px-2.5 py-1 text-xs font-semibold">Approve</span>
               </div>
             ))}
           </div>
@@ -57,7 +57,7 @@ export function Managers() {
           <ul className="mt-10 grid gap-5 sm:grid-cols-2">
             {points.map(([t, b]) => (
               <li key={t} className="flex gap-3">
-                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-lime text-ink">
+                <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-accent text-ink">
                   <Check className="h-3.5 w-3.5" />
                 </span>
                 <div>

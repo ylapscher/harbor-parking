@@ -105,7 +105,7 @@ export default function TermsOfService() {
             <p className="text-ink/70 mb-6">
               For questions or requests, please contact:
             </p>
-            <p className="text-moss mb-6">
+            <p className="text-accent-ink mb-6">
               <a href="mailto:yoel@lapscher.com" className="hover:text-sky-800 transition-colors">
                 yoel@lapscher.com
               </a>
@@ -114,7 +114,7 @@ export default function TermsOfService() {
             <div className="mt-8 pt-6 border-t border-ink/8">
               <Link 
                 href="/"
-                className="text-moss hover:text-sky-800 transition-colors"
+                className="text-accent-ink hover:text-sky-800 transition-colors"
               >
                 ← Back to Home
               </Link>

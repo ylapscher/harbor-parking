@@ -47,7 +47,7 @@ export function ProblemSolution() {
 
           {/* After */}
           <div className="relative overflow-hidden rounded-3xl bg-ink p-6 text-white sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-lime">With Harbor</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">With Harbor</p>
             <div className="mt-5 space-y-3">
               <div className="rounded-2xl bg-white/[0.06] p-5 ring-1 ring-white/10">
                 <div className="flex items-start justify-between">
@@ -56,7 +56,7 @@ export function ProblemSolution() {
                     <p className="font-mono text-3xl font-semibold">B-12</p>
                     <p className="mt-1 text-sm text-white/55">Ben · Apt 5E · near Elevator 3</p>
                   </div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 text-xs font-semibold text-ink">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-2.5 py-1 text-xs font-semibold text-ink">
                     <Check className="h-3.5 w-3.5" /> Reserved for you
                   </span>
                 </div>
@@ -79,7 +79,7 @@ export function ProblemSolution() {
                 'A database constraint blocks double-booking',
               ].map((t) => (
                 <div key={t} className="flex items-center gap-3 rounded-xl bg-white/[0.04] px-4 py-3 text-sm text-white/75 ring-1 ring-white/5">
-                  <span className="grid h-6 w-6 place-items-center rounded-full bg-lime/15 text-lime">
+                  <span className="grid h-6 w-6 place-items-center rounded-full bg-accent/15 text-accent">
                     <Check className="h-3.5 w-3.5" />
                   </span>
                   {t}

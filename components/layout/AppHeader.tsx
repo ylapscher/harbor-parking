@@ -78,7 +78,7 @@ export function AppHeader({
         <div className="hidden items-center gap-3 md:flex">
           {userName && (
             <div className="flex items-center gap-2.5">
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-xs font-semibold text-lime">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-xs font-semibold text-accent">
                 {userName
                   .split(' ')
                   .map((p) => p[0])
@@ -89,7 +89,7 @@ export function AppHeader({
               <div className="leading-tight">
                 <p className="text-sm font-medium text-ink">{userName}</p>
                 {isApproved !== undefined && (
-                  <p className={cn('text-[11px]', isApproved ? 'text-moss' : 'text-amber-700')}>
+                  <p className={cn('text-[11px]', isApproved ? 'text-accent-ink' : 'text-amber-700')}>
                     {isApproved ? 'Verified resident' : 'Pending approval'}
                   </p>
                 )}
