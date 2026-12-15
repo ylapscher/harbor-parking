@@ -3,9 +3,9 @@
   "name": "Harbor Parking API",
   "favicon": "/favicon.svg",
   "colors": {
-    "primary": "#2563eb",
-    "light": "#3b82f6",
-    "dark": "#1d4ed8",
+    "primary": "#2f6b1f",
+    "light": "#95f17b",
+    "dark": "#2f6b1f",
     "anchors": {
       "from": "#2563eb",
       "to": "#3b82f6"
