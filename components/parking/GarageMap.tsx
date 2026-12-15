@@ -60,7 +60,7 @@ function SpotTile({
       ) : spot.status === 'yours' ? (
         <span className="text-[9px] uppercase tracking-wider text-white/60">You</span>
       ) : (
-        <Car className={cn('h-4 w-4 sm:h-5 sm:w-5', flip ? 'rotate-180' : '')} aria-hidden />
+        <Car className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
       )}
       {spot.ev && (
         <Zap className="absolute right-0.5 top-0.5 h-2.5 w-2.5 text-accent/80" aria-hidden />
